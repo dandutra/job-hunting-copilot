@@ -82,22 +82,50 @@ function readDraft(folder) {
   } catch (e) {
     throw e instanceof Fail ? e : new Fail(`${join(folder, "draft.json")} is not JSON`);
   }
-  const { company, role, skillGroups, ...rest } = raw;
+  const { company, role, skillGroups, fixedVariant, ...rest } = raw;
   if ("skills" in rest) throw new Fail("draft.json: write skillGroups, not skills; the script flattens skillGroups into skills");
   const groups = skillGroups ?? [];
   if (!Array.isArray(groups) || !groups.every((g) => typeof g?.label === "string" && Array.isArray(g.skills))) {
     throw new Fail('draft.json: skillGroups must be [{ "label": "...", "skills": [{ "skillId": "S1", "text": "..." }] }]');
   }
-  return { draft: { ...rest, skills: groups.flatMap((g) => g.skills) }, company, role, groups };
+  return { draft: { ...rest, skills: groups.flatMap((g) => g.skills) }, company, role, groups, fixedVariant };
 }
 
 // The block of exact draft.md lines for the fixed Experiences, under `<!-- E2 E4 cites: F.. F.. -->`.
-function readFixed() {
-  if (!existsSync(FIXED)) return null;
+function readFixed(variant = "default") {
+  if (!existsSync(FIXED)) {
+    if (variant !== "default") fail(`${FIXED} is missing`);
+    return null;
+  }
   const [head, ...lines] = readFileSync(FIXED, "utf8").split(/\r?\n/);
   const m = head.match(/^<!--\s*((?:E\d+\s+)+)cites:\s*((?:F\d+\s*)+)-->$/);
   if (!m) throw new Fail(`${FIXED}: the first line must read <!-- E2 E4 cites: F10 F11 -->`);
-  return { ids: m[1].trim().split(/\s+/), cites: m[2].trim().split(/\s+/), lines: lines.filter((l) => l.trim()) };
+  const ids = m[1].trim().split(/\s+/);
+  const choices = new Map();
+  let current = { cites: m[2].trim().split(/\s+/), lines: [] };
+  choices.set("default", current);
+  for (const line of lines.filter((l) => l.trim())) {
+    const marker = line.match(/^<!-- variant ([a-z][a-z0-9-]*) cites: (F\d+(?: F\d+)*) -->$/);
+    if (marker) {
+      if (choices.has(marker[1])) fail(`${FIXED}: duplicate variant`);
+      current = { cites: marker[2].split(" "), lines: [] };
+      choices.set(marker[1], current);
+    } else {
+      if (line.trimStart().startsWith("<!--")) fail(`${FIXED}: invalid marker`);
+      current.lines.push(line);
+    }
+  }
+  if (!choices.has(variant)) fail(`${FIXED}: unknown fixedVariant`);
+  const [heading, ...bullets] = choices.get("default").lines;
+  if (!heading?.startsWith("### ")) fail(`${FIXED}: missing heading`);
+  choices.get("default").lines = bullets;
+  for (const choice of choices.values()) {
+    if (choice.lines.length !== 1 || !/^- \S/.test(choice.lines[0])) {
+      fail(`${FIXED}: each variant must have one bullet line`);
+    }
+  }
+  const selected = choices.get(variant);
+  return { ids, cites: selected.cites, lines: [heading, ...selected.lines] };
 }
 
 function fixedFailures(profile, fixed) {
@@ -106,7 +134,6 @@ function fixedFailures(profile, fixed) {
   if (!fixed) {
     return live.map((e) => `${FIXED} is missing; it holds the block for ${e.id}`);
   }
-  if (!fixed.lines.some((l) => l.startsWith("- "))) out.push("the block has no bullet line");
   for (const id of fixed.ids) {
     if (!live.some((e) => e.id === id)) out.push(`${id} is not a live fixed Experience`);
   }
@@ -117,6 +144,7 @@ function fixedFailures(profile, fixed) {
     const fact = profile.facts.find((f) => f.id === id);
     if (!fact) out.push(`${id} is an unknown ID`);
     else if (fact.retired) out.push(`${id} is retired`);
+    else if (!fact.use.includes("resume")) out.push(`${id} is not allowed on resume`);
     else if (!live.some((e) => e.id === fact.parent)) out.push(`${id} is not under a fixed Experience`);
   }
   return out;
@@ -170,8 +198,8 @@ function trace(folder, scratch) {
     throw new Fail("the scratchpad must be outside the application folder, which holds posting.txt");
   }
   const { profile, traceCheck } = loadProfile();
-  const { draft } = readDraft(folder);
-  const fixed = readFixed();
+  const { draft, fixedVariant } = readDraft(folder);
+  const fixed = readFixed(fixedVariant);
   checkDraft(profile, traceCheck, draft, fixed);
 
   const names = new Map([
@@ -301,8 +329,8 @@ function coverLetter(profile, draft, company, role) {
 function build(folder, flags) {
   if (!folder) throw new Fail("usage: tailor.mjs build <folder> [--cover-letter] [--force]");
   const { profile, traceCheck } = loadProfile();
-  const { draft, company, role, groups } = readDraft(folder);
-  const fixed = readFixed();
+  const { draft, company, role, groups, fixedVariant } = readDraft(folder);
+  const fixed = readFixed(fixedVariant);
   checkDraft(profile, traceCheck, draft, fixed);
   const items = render(profile, draft, groups, fixed);
   const cover = flags.includes("--cover-letter") ? coverLetter(profile, draft, company, role) : [];
@@ -343,8 +371,8 @@ const norm = (s) =>
 function orphans(folder) {
   if (!folder) throw new Fail("usage: tailor.mjs orphans <folder>");
   const { profile } = loadProfile();
-  const { draft, groups } = readDraft(folder);
-  const expected = render(profile, draft, groups, readFixed())
+  const { draft, groups, fixedVariant } = readDraft(folder);
+  const expected = render(profile, draft, groups, readFixed(fixedVariant))
     .map((i) => ({ ...i, key: norm(docxText(i.md)) }))
     .filter((i) => i.key);
   const file = join(folder, `${profile.contact.name.replace(/\s+/g, "-")}-Resume.docx`);

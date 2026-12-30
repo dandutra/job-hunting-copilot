@@ -3,7 +3,7 @@ type: gotcha
 title: The /tailor skill
 description: How the default local /tailor flow and its tailor.mjs subcommands check the profile, the draft and the saved .docx, what bites in them, and what stays in --api mode.
 tags: [tailoring, privacy]
-sources: ["#59", "#110", "#149"]
+sources: ["#59", "#110", "#149", "#154"]
 generated:
   by: claude-sonnet-5-5
   at: 2026-11-26T12:00:00-05:00
@@ -16,8 +16,8 @@ generated:
 Local mode
 - `tailor.mjs hash` compares the SHA-256 of `data/master-profile.yaml` with `version` from `GET /master-profile/latest` and exits 3 on a mismatch. `fetch-input.sh` does the same for `--api` and also deletes the fetched input. See [Master profile import](master-profile-import.md).
 - A gate enforced in one subcommand can be skipped. `build` re-runs the Trace check and the `fixed.md` check because an edited `draft.json` can reach it without `trace`. It does not re-run the blind review, so the skill runs `trace` and `/tailor-review` again after every gate change.
-- `draft.json` carries `skillGroups`, never `skills`, plus `company` and `role`. `readDraft` in `tailor.mjs` strips all three before the Trace check and flattens `skillGroups` into `skills`, so the check sees the API's draft shape. A top-level `skills` is refused. `company` and `role` feed only the cover letter's greeting and `Re:` line.
-- `fixed.md` starts with `<!-- E.. cites: F.. -->`. One block covers every fixed Experience and is inserted where the first fixed ID is listed. The block needs a `- ` bullet, and each cited Fact must be live and sit under a fixed Experience. `build` copies the block's lines as written and does not derive them from the Facts, so a fixed Experience stays untouched by the model, as the decision requires. Its header's Facts become the `cites` of the block's bullet, which is how the blind review gets Facts to read it against.
+- `draft.json` carries `skillGroups`, never `skills`, plus `company`, `role` and optional `fixedVariant`. `readDraft` in `tailor.mjs` strips these local fields before the Trace check and flattens `skillGroups` into `skills`, so the check sees the API's draft shape. A top-level `skills` is refused. `company` and `role` feed only the cover letter's greeting and `Re:` line.
+- `fixed.md` starts with `<!-- E.. cites: F.. -->`. One block covers every fixed Experience and is inserted where the first fixed ID is listed. The shared `### ` heading and first bullet define the default. Append each alternative as `<!-- variant NAME cites: F1 F2 -->` followed by exactly one bullet. Names use lowercase letters, digits and hyphens starting with a letter. The local draft picks one by name with `fixedVariant`, defaulting to `default`. Trace and build require live, résumé-eligible citations under fixed Experiences. Review, rendering and orphan detection use the same selection. The separate `--api` renderer still lists all résumé-eligible Facts for each fixed Experience.
 - `posting <id>` with no folder derives `data/tailored/<company>-<title>`. A Thin Posting prints `thin` after the folder path, and its `posting.txt` holds only the snippet (live check: Postings 1, 2, 3 and 10 were thin, 50 was not).
 - The review packet goes to the scratchpad, never into the folder holding `posting.txt`, and `trace` refuses that. `/tailor-review` accepts a path ending in `review-packet.json` and posts nothing.
 - `orphans` compares the saved `.docx` with the rendered `draft.json` after it normalises quotes, dashes and spaces. A Skills line with items deleted counts as a cut, even with a trailing comma. Any other differing line is unmatched and exits 1. A Skill is orphaned when none of its evidence Facts is cited by a surviving line.
