@@ -26,7 +26,7 @@ flowchart LR
 ## Under the hood
 
 - **Collection.** A [NestJS API](apps/api) polls company boards and uses a [Python service](apps/jobspy) to search LinkedIn and Indeed. PostgreSQL stores postings and their sources.
-- **Ranking.** The API sends [eligible postings](docs/kb/decisions/jev-judges-a-narrow-set.md) and a profile summary to the Jev AI model. [Scoring rules](config/tier-config.json) weigh skills, experience, role type, and work arrangement. I can change the weights and recalculate tiers without calling the model again.
+- **Ranking.** The API sends [eligible postings](docs/kb/decisions/jev-judges-a-narrow-set.md) and a profile summary to the Jev AI model. [Scoring rules](config/tier-config.json) weigh skills, experience, role type, and work arrangement. I can change the weights and recalculate tiers without calling the model again. I can also [evaluate postings with the recommendations hidden](https://github.com/dandutra/job-hunting-copilot/blob/main/docs/kb/decisions/tiers-are-calibrated-on-blind-labels.md) to measure how often the system agrees with my own judgement.
 - **Access.** The [React app](apps/web) and API run on a [private network](docs/kb/decisions/app-has-no-public-address.md) through Tailscale. My profile and drafts stay out of Git.
 
 The [knowledge base](docs/kb/index.md) covers design decisions, job sources, and deployment.
