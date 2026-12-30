@@ -390,3 +390,33 @@ test("posting: a Posting the API does not know exits non-zero", async () => {
     assert.match(r.stderr, /404/);
   });
 });
+
+test("one selected fixed bullet and its citations reach review, build and orphans", async () => {
+  const fixed = FIXED + "<!-- variant team cites: F2 -->\n- Worked on a team of five.\n";
+  const { cwd, folder, scratch } = workspace({ fixed, draft: { ...DRAFT, fixedVariant: "team" } });
+  for (const args of [["trace", folder, scratch], ["build", folder], ["orphans", folder]]) {
+    const r = await run(cwd, ...args);
+    assert.equal(r.status, 0, r.stderr);
+  }
+  const packet = JSON.parse(readFileSync(join(scratch, "review-packet.json"), "utf8"));
+  const lines = packet.lines.filter((l) => l.line.startsWith("fixed"));
+  assert.equal(lines.length, 1);
+  assert.deepEqual(lines[0].cites.map((f) => f.id), ["F2"]);
+  assert.equal(lines[0].text, "Worked on a team of five.");
+  const md = readFileSync(join(folder, "draft.md"), "utf8");
+  assert.match(md, /Worked on a team of five/);
+  assert.doesNotMatch(md, /nightly report|variant team/);
+});
+
+test("fixed choices reject unknown keys, extra bullets, duplicates and restricted citations", async () => {
+  const option = "<!-- variant team cites: F2 -->\n- Worked on a team of five.\n";
+  for (const extra of ["", option + "- Extra\n", option + option, option.replace("F2", "F1")]) {
+    const profile = SAMPLE.replace("[resume, cover-letter, interview]", "[interview]");
+    const { cwd, folder, scratch } = workspace({ profile, fixed: FIXED + extra, draft: { ...DRAFT, fixedVariant: "team" } });
+    for (const args of [["trace", folder, scratch], ["build", folder]]) {
+      const r = await run(cwd, ...args);
+      assert.equal(r.status, 1);
+      assert.match(r.stderr, /fixed\.md/);
+    }
+  }
+});

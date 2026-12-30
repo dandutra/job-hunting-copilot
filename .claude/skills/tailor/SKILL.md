@@ -33,7 +33,7 @@ Each shell call starts fresh, so run every command from the repo root. `<scratch
    - A second printed line `thin` is a Thin Posting. Ask the user to paste the full description, write it to `posting.txt`, and use it as the Posting text from here on.
    - An existing folder is a revision: read its `draft.json` first and start from it.
 
-3. **Gate 1.** Read the Posting and tell the user, then wait for the user to approve or iterate. The theme sets the order of every section, so never skip this step or guess it.
+3. **Gate 1.** Read the current `data/master-profile.yaml`, including its rules and Do-not-claims. When revising older drafts, replace retired citations and recheck the wording against live Facts. Read the Posting and tell the user, then wait for the user to approve or iterate. The theme sets the order of every section, so never skip this step or guess it.
    - Whether the Posting asks for a cover letter. When `--cover-letter` is absent and it does, the user may re-run with the flag.
    - The stack: full-stack, back end, front end, DevOps, cloud or operations, with the Posting lines that show it.
    - Any second angle the Posting stresses, such as AI-assisted development, with its lines.
@@ -43,7 +43,7 @@ Each shell call starts fresh, so run every command from the repo root. `<scratch
 
    The contact details are current: the user keeps them up to date in the profile.
 
-4. **Gate 2.** Choose Facts and write `<folder>/draft.json` by `TEMPLATE.md` and the rules under Writing. Print every line in the order it will appear on the page, with the lines of `fixed.md` where its block will sit: each section runs from the strongest fit to the theme and angles to the weakest. Wait for the user to approve or iterate.
+4. **Gate 2.** Choose Facts and write `<folder>/draft.json` by `TEMPLATE.md` and the rules under Writing. Print every line in the order it will appear on the page, with the heading and only the selected bullet from `fixed.md` where its block will sit: each section runs from the strongest fit to the theme and angles to the weakest. Wait for the user to approve or iterate.
 
 5. **Gate 3.** Run `node .claude/skills/tailor/scripts/tailor.mjs trace <folder> <scratchpad>`.
    - Each failure prints as `rule location detail`. Fix those lines in `draft.json` and run it again.
@@ -60,10 +60,11 @@ The final `.docx` needs only cuts, so the gates are where wording gets fixed. At
 
 ## Writing
 
-`draft.json` is the draft shape below plus three local fields, which the Trace check never sees. `skillGroups` holds the Skills lines, and the script flattens it into `skills`.
+`draft.json` is the draft shape below plus four local fields, which the Trace check never sees. `skillGroups` holds the Skills lines, and the script flattens it into `skills`.
 
 ```json
 {
+  "fixedVariant": "default",
   "company": "Acme",
   "role": "Backend Developer",
   "summary": [{"text": "...", "cites": ["F1"]}, {"text": "...", "cites": ["F4"]}],
@@ -80,7 +81,7 @@ The final `.docx` needs only cuts, so the gates are where wording gets fixed. At
 - **Posting wording.** Use it only when it matches a Skill's name or alias, or a cited Fact supports it. Add no hidden text or keyword lists.
 - **Plain words.** Write for a hiring manager who may not know the tools. Tool names go in Skills and in the "how" part of a bullet, where the reader would know them. Flag any proper noun the reader cannot decode (an internal project name) to the user at Gate 2.
 - **Skills.** Each skill's `text` is the exact `name` or one alias of its `skillId`. Every Skill listed has a line that shows it.
-- **Fixed Experiences.** List every `fixed: true` Experience in `experiences` with `bullets: []`. `fixed.md` holds their block, and the build inserts it where the first of them is listed.
+- **Fixed Experiences.** List every `fixed: true` Experience in `experiences` with `bullets: []`. Choose one approved bullet in `fixed.md` for the posting. Set the local `fixedVariant` field to the name in its `<!-- variant NAME cites: ... -->` marker or `"default"` for the first bullet. Keep the heading and wording verbatim. The build inserts the block where the first fixed Experience is listed. Use the selected citations for form outputs. A change of variant requires a new trace and blind review.
 - **Program names.** Reproduce no bracketed acronym from a program name (`docs/kb/gotchas/workday-resume-parsing.md`). Reword a compound that could break at a line end.
 - **Cover letter.** With `--cover-letter`, add `coverLetter`: paragraphs only, each citing Entries. The build adds the date, greeting and sign-off from `company` and `role`.
 
