@@ -12,11 +12,13 @@ import { JevPollHooks } from "./jev-poll-hooks";
 const configJson = (a: number, b: number) =>
   JSON.stringify({
     scoreWeight: 0.5,
+    aiAssistedPoints: 0.16,
     rolePoints: {
-      full_stack: 0.2,
-      back_end: 0.1,
-      front_end: 0.05,
-      cloud_ops: 0.02,
+      back_end: 0.2,
+      full_stack: 0.1,
+      reliability: 0.08,
+      cloud_ops: 0.05,
+      front_end: 0.02,
       support: 0.01,
       other: 0,
     },

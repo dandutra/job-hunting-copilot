@@ -113,12 +113,16 @@ export function PostingDetail({
               <ul className="why">
                 {why.factors.map((f) => (
                   <li key={f.factor}>
-                    +{f.points.toFixed(2)} {factorLabel(f.factor)} (
-                    {f.factor === "role_family" ||
-                    f.factor === "work_arrangement"
-                      ? word(f.answer)
-                      : f.answer}
-                    )
+                    {f.factor !== "ai_product" && `+${f.points.toFixed(2)} `}
+                    {factorLabel(f.factor)} ({word(f.answer)})
+                    {f.factor === "ai_assisted" &&
+                      f.answer === "explicit" &&
+                      f.points === 0 && (
+                        <span className="muted">
+                          {" "}
+                          Bonus requires both scores to reach 2 of 3.
+                        </span>
+                      )}
                   </li>
                 ))}
               </ul>

@@ -2447,7 +2447,9 @@
               "skills_covered",
               "level_match",
               "role_family",
-              "work_arrangement"
+              "work_arrangement",
+              "ai_assisted",
+              "ai_product"
             ]
           },
           "answer": {

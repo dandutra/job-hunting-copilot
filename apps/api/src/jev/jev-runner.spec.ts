@@ -44,6 +44,8 @@ function validAnswers() {
     skills_covered: { type: "score", score: 2.4 },
     level_match: { type: "score", score: 1.1 },
     role_family: { type: "choice", choice: "back_end", confidence: 0.8 },
+    ai_assisted: { type: "choice", choice: "explicit" },
+    ai_product: { type: "choice", choice: "integration" },
     work_arrangement: { type: "choice", choice: "hybrid", confidence: 0.6 },
   };
   for (const name of CAP_NAMES) answers[name] = { type: "noul", noul: 0.05 };
@@ -182,6 +184,8 @@ describe("JevRunner", () => {
       "skills_covered",
       "level_match",
       "role_family",
+      "ai_assisted",
+      "ai_product",
       "work_arrangement",
       ...CAP_NAMES,
     ]);
@@ -281,6 +285,21 @@ describe("JevRunner", () => {
   });
 
   it.each([
+    [
+      "a legacy response to current questions",
+      {
+        status: 200,
+        body: {
+          model: "jev-1.14.0",
+          answers: {
+            ...validAnswers(),
+            ai_product: undefined,
+            ai_assisted: undefined,
+          },
+          usage: {},
+        },
+      },
+    ],
     ["a 500", { status: 500, body: { detail: "boom" } }],
     ["a malformed body", { status: 200, body: { nope: true } }],
     [

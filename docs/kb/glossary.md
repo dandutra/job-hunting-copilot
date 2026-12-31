@@ -50,11 +50,11 @@ A Posting that is not Closed and whose newest Sighting was last seen more than 3
 _Avoid_: Old, expired, closed
 
 **Tier**:
-A Posting's relevance band (A, B or C), from its fit with the Master profile, adjusted by Role family and Work arrangement. Within a Tier, newer Postings rank first.
+A Posting's relevance band (A, B or C), from its fit with the Master profile, adjusted by Role family, Work arrangement and AI-assisted development. Within a Tier, newer Postings rank first.
 _Avoid_: Score, rank, match
 
 **Tier cap**:
-A rule that holds a Posting at C however strong its fit, such as a role closed to juniors, work outside the Search area, a US-only role, a required security clearance or required French. The Posting stays visible.
+A rule that holds a Posting at C however strong its fit, such as a senior vacancy or a mandatory minimum of five years of experience, work outside the Search area, a US-only role, a required security clearance or required French. The Posting stays visible.
 _Avoid_: Filter, disqualifier, gate
 
 **Title filter**:
@@ -82,7 +82,10 @@ A Posting with no full description yet, only a snippet or nothing. It gets a Tie
 _Avoid_: Stub, partial Posting
 
 **Role family**:
-The kind of role a Posting is for: full-stack, back-end, front-end, cloud/ops or support, in that order of preference.
+The kind of role a Posting is for: back-end, full-stack, reliability/platform, cloud/ops, front-end, support or other, in that order of preference.
+
+**AI-assisted development**:
+Engineers use AI tools to specify, implement, test, debug or review software. Any Role family can use this workflow. Building AI features is a separate responsibility.
 _Avoid_: Category, track
 
 **Work arrangement**:

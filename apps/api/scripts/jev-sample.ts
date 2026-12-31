@@ -45,7 +45,7 @@ async function main() {
       console.log(
         `\n#${r.postingId} ${r.posting.title}\n  model=${r.model} tokens=${r.inputTokens}` +
           `\n  skills=${a.skills_covered?.score} level=${a.level_match?.score}` +
-          ` role=${a.role_family?.choice} work=${a.work_arrangement?.choice}\n  ${caps}`,
+          ` assisted=${a.ai_assisted?.choice} product=${a.ai_product?.choice} role=${a.role_family?.choice} work=${a.work_arrangement?.choice}\n  ${caps}`,
       );
     }
     console.log(

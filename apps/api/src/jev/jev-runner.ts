@@ -192,7 +192,8 @@ export class JevRunner {
       where: { id: postingId },
     });
     const response = await jev.ask(judgementState(posting, summary));
-    if (invalidAnswers(response.answers)) throw new JevCallError("invalid");
+    if (invalidAnswers(response.answers, "incoming"))
+      throw new JevCallError("invalid");
     await this.prisma.jevJudgement.create({
       data: {
         postingId,

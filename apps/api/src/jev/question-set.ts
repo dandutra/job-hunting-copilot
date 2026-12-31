@@ -1,13 +1,15 @@
 import type { Posting } from "@prisma/client";
 
 // Bump when any question or level is reworded; stored with every judgement.
-export const QUESTION_SET_VERSION = "2";
+export const QUESTION_SET_VERSION = "3";
 
+// Descending preference order, enforced by loadTierConfig.
 export const ROLE_FAMILIES = [
-  "full_stack",
   "back_end",
-  "front_end",
+  "full_stack",
+  "reliability",
   "cloud_ops",
+  "front_end",
   "support",
   "other",
 ] as const;
@@ -21,7 +23,7 @@ export const WORK_ARRANGEMENTS = [
 // One Noul per Tier cap; each asks whether the text states the cap, so a short text can't trigger it.
 export const CAP_QUESTIONS = {
   closed_to_juniors:
-    "Does `posting` say it is closed to juniors or new graduates, for example by requiring several years of experience or a senior level?",
+    "Does `posting` explicitly describe the vacancy itself as senior (including Sr.) or require at least five years of experience (5+ or higher) on every accepted qualification route? Ignore references to senior colleagues or supervisors and employer age. For experience use the lowest required minimum across accepted routes. Exclude preferred years, ranges starting below five such as 2–5 and requirements with an alternative allowing fewer years.",
   // The key keeps its old name, because a rename would reach tier-config.json, the feed DTO, the OpenAPI spec and the web types for no change in behaviour. It means "outside the Search area".
   outside_gta:
     "Does `posting` say the work must be done at a place outside the Greater Toronto Area, London (Ontario) and Halifax (Nova Scotia), with no remote option inside Canada?",
@@ -34,16 +36,16 @@ export const CAP_QUESTIONS = {
 
 export const SCORE_LEVELS = {
   skills_covered: [
-    "Almost none of the skills `posting` asks for appear in `master_profile`",
-    "Some skills appear, with clear gaps in the core of what `posting` asks for",
-    "Most of the skills appear, with minor gaps",
-    "`master_profile` covers the skills `posting` asks for, including the core ones",
+    "Little or no evidence of the core skills",
+    "Some relevant skills, but a core requirement lacks support",
+    "Most core skills demonstrated, with minor gaps or transferable equivalents",
+    "Direct evidence covers all core skills or accepted alternatives, even if optional extras are missing",
   ],
   level_match: [
     "`posting` asks for a level far above what `master_profile` shows",
     "`posting` asks for somewhat more experience than `master_profile` shows",
-    "`posting` asks for about the level `master_profile` shows",
-    "`posting` is open to the level `master_profile` shows, or states no level",
+    "Comparable scope with some uncertainty, or the posting states no level and responsibility is unclear",
+    "The demonstrated level clearly meets the requirements or the role explicitly welcomes that level",
   ],
 } as const;
 
@@ -57,25 +59,50 @@ export function questions() {
     skills_covered: {
       type: "score",
       instructions:
-        "How well do the skills in `master_profile` cover the skills `posting` asks for?",
+        "How well does `master_profile` demonstrate the skills in `posting`? Prioritize core requirements over preferences. Accept any listed alternative. Credit demonstrated tasks and ownership across personal projects, volunteer work and employment. Consider the depth of academic work. Names and aliases alone are weak evidence. Credit transferable activities only within their demonstrated scope. Using coding agents or integrating models does not demonstrate model training.",
       criteria: SCORE_LEVELS.skills_covered,
     },
     level_match: {
       type: "score",
       instructions:
-        "How does the experience level `posting` asks for compare with `master_profile`?",
+        "Compare required scope, autonomy, scale and responsibility in `posting` with `master_profile`. Require direct evidence for paid tenure, production ownership and on-call duties. Project duration cannot establish paid tenure. Count equivalent experience when allowed. Treat preferred years as optional. Missing level information alone cannot justify the highest score.",
       criteria: SCORE_LEVELS.level_match,
     },
     role_family: {
       type: "choice",
-      instructions: "What kind of role is `posting` for?",
+      instructions:
+        "What is the main engineering discipline in `posting` based on duties? An AI Engineer or Forward Deployed Engineer title alone does not determine the discipline.",
       criteria: {
         full_stack: "Works across the front end and the back end",
         back_end: "Server-side services, APIs and data",
         front_end: "Browser or mobile user interfaces",
-        cloud_ops: "Infrastructure, deployment, reliability or DevOps",
+        reliability:
+          "Site reliability, platform engineering or production resilience",
+        cloud_ops: "Infrastructure, cloud operations, deployment or DevOps",
         support: "Technical or application support",
         other: "None of the above",
+      },
+    },
+    ai_assisted: {
+      type: "choice",
+      instructions:
+        "Does `posting` explicitly describe engineers using AI to develop software? Ignore AI product features, the title alone, marketing and AI used to screen applicants.",
+      criteria: {
+        explicit:
+          "The engineer uses or is encouraged to use coding assistants or agents for specification, implementation, testing, debugging or code review",
+        unstated: "No explicit use of AI in the engineering workflow",
+      },
+    },
+    ai_product: {
+      type: "choice",
+      instructions:
+        "What AI work does `posting` ask the engineer to deliver in the product? Consider this independently of coding tools.",
+      criteria: {
+        integration:
+          "Builds AI features, agent workflows or integrations using existing models",
+        training: "Trains or fine-tunes models",
+        both: "Both integration and model training are part of the job",
+        unstated: "No clear product responsibility for AI",
       },
     },
     work_arrangement: {
@@ -96,6 +123,11 @@ export function questions() {
     ),
   } as const;
 }
+
+const AI_CHOICES = {
+  ai_assisted: Object.keys(questions().ai_assisted.criteria),
+  ai_product: Object.keys(questions().ai_product.criteria),
+};
 
 // Only the fit summary of the profile goes to Jev; see the Master profile schema gotcha.
 export function judgementState(
@@ -132,14 +164,22 @@ function isNumberIn(v: unknown, min: number, max: number): boolean {
 }
 
 // Returns the first problem found, or null. Never echoes a value, since answers can quote the Posting.
-export function invalidAnswers(answers: unknown): string | null {
+export function invalidAnswers(
+  answers: unknown,
+  mode: "stored" | "incoming" = "stored",
+): string | null {
   if (!isObject(answers)) return "answers is not an object";
   for (const name of SCORE_NAMES) {
     const a = answers[name];
     if (!isObject(a) || !isNumberIn(a.score, 0, SCORE_LEVELS[name].length - 1))
       return `${name} is not a Score in range`;
   }
+  // Older stored judgements predate both AI questions. Never accept a partial pair.
+  const current =
+    mode === "incoming" || "ai_assisted" in answers || "ai_product" in answers;
+
   const choices = {
+    ...(current ? AI_CHOICES : {}),
     role_family: ROLE_FAMILIES,
     work_arrangement: WORK_ARRANGEMENTS,
   } as const;

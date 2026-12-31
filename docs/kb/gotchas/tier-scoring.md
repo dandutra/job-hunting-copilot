@@ -3,7 +3,7 @@ type: gotcha
 title: Tier scoring and recompute
 description: How a stored judgement becomes a Tier, what the config may not break, and what pnpm tier:recompute does and refuses.
 tags: [jev, tiers]
-sources: ["#30", "#114", "#115"]
+sources: ["#30", "#114", "#115", "#157"]
 generated:
   by: claude-sonnet-5-5
   at: 2026-11-10T19:00:00-05:00
@@ -11,10 +11,12 @@ generated:
 
 `apps/api/src/tiers/` turns the newest `jev_judgement` of a Posting into a `posting_tier` row. No Jev call is involved, so a weight change costs nothing.
 
-- The total is `scoreWeight` times the skills Score plus the rest times the level Score, each divided by its levels minus 1, plus the Role family and Work arrangement points. A total equal to a threshold takes the higher Tier.
+- The total is `scoreWeight` times the skills Score plus the rest times the level Score, each divided by its levels minus 1, plus the Role family, Work arrangement and eligible AI-assisted development points. A total equal to a threshold takes the higher Tier.
+- This revises the role order in #11. Question set 3 separates reliability and platform engineering from general operations. Older `cloud_ops` answers stay in that category. The new role points apply to stored answers on recompute, so existing Tiers can change without a model call.
+- `aiAssistedPoints` is added once for explicit engineering use when both raw scores reach 2 out of 3. The provisional 0.16 exceeds the 0.15 role spread at equal fit and work arrangement. The score floor prevents an AI preference from compensating for a core gap. Both the floor and points need measurement in #32, especially near fractional score boundaries. AI product work is displayed for context and adds zero. The feed and recompute use the same calculation. Caps still win.
 - `not_stated` adds zero and is not a config key. `other` is a Role family key and may not exceed `support`.
 - A Tier cap holds the Posting at C and the row names it in `caps_applied`. The total is still stored, so tuning can see how strong a capped Posting was.
-- `config/tier-config.json` is rejected if it breaks the order full-stack ≥ back-end ≥ front-end ≥ cloud/ops ≥ support ≥ other or hybrid ≥ remote ≥ on-site, if `thresholds.a` is not above `thresholds.b`, or if a key is missing. Equal points are allowed.
+- `config/tier-config.json` is rejected if it breaks the order back-end ≥ full-stack ≥ reliability/platform ≥ cloud/ops ≥ front-end ≥ support ≥ other or hybrid ≥ remote ≥ on-site, if `thresholds.a` is not above `thresholds.b`, or if a key is missing. Equal points are allowed.
 - The config version is the SHA-256 of the file bytes, so reformatting the file is a new version. Each row stores that version and the judgement ID.
 - A Posting with no judgement has no row, and so no Tier. It counts as skipped, never as C. A stored answer that no longer validates counts as failed and keeps its old row.
 - A Posting that the Title filter matches (see `jev-judgement.md`) has its Tier deleted by `recomputeTiers`. It counts in `skipped` and also in `filtered`. Its judgements, `label_draw`, Labels and Feed corrections stay. `uncappedTotals`, which feeds `--seed-thresholds`, excludes filtered Postings too, so they do not move the A and B cuts.

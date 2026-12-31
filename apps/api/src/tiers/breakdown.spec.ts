@@ -5,11 +5,13 @@ import { loadTierConfig } from "./tier-config";
 const { config } = loadTierConfig(
   JSON.stringify({
     scoreWeight: 0.6,
+    aiAssistedPoints: 0.16,
     rolePoints: {
-      full_stack: 0.15,
-      back_end: 0.1,
-      front_end: 0.05,
-      cloud_ops: 0.02,
+      back_end: 0.15,
+      full_stack: 0.1,
+      reliability: 0.08,
+      cloud_ops: 0.05,
+      front_end: 0.02,
       support: 0,
       other: 0,
     },
@@ -61,4 +63,30 @@ describe("tierBreakdown", () => {
   it("returns null for answers that no longer validate", () => {
     expect(tierBreakdown({}, config)).toBeNull();
   });
+});
+
+it("credits explicit assisted development independently of product work and keeps legacy responses readable", () => {
+  const legacy = { ...answers(), level_match: { score: 2 } };
+  const product = {
+    ...legacy,
+    ai_assisted: { choice: "unstated" },
+    ai_product: { choice: "integration" },
+  };
+  const assisted = { ...product, ai_assisted: { choice: "explicit" } };
+  const base = computeTotal(legacy, config);
+  expect(computeTotal(product, config)).toBe(base);
+  expect(
+    computeTotal({ ...assisted, level_match: { score: 1.99 } }, config),
+  ).toBe(computeTotal({ ...legacy, level_match: { score: 1.99 } }, config));
+  const b = tierBreakdown(assisted, config)!;
+  expect(b.total).toBeCloseTo(base + 0.16);
+  expect(b.total).toBe(computeTotal(assisted, config));
+  expect(b.factors).toContainEqual({
+    factor: "ai_assisted",
+    answer: "explicit",
+    points: 0.16,
+  });
+  expect(
+    computeTotal({ ...assisted, skills_covered: { score: 1 } }, config),
+  ).toBe(computeTotal({ ...legacy, skills_covered: { score: 1 } }, config));
 });
