@@ -2,11 +2,13 @@ import { loadTierConfig } from "./tier-config";
 
 const base = {
   scoreWeight: 0.6,
+  aiAssistedPoints: 0.16,
   rolePoints: {
-    full_stack: 0.15,
-    back_end: 0.1,
-    front_end: 0.05,
-    cloud_ops: 0.02,
+    back_end: 0.15,
+    full_stack: 0.1,
+    reliability: 0.08,
+    cloud_ops: 0.05,
+    front_end: 0.02,
     support: 0,
     other: 0,
   },
@@ -37,25 +39,29 @@ describe("loadTierConfig", () => {
   });
 
   it("accepts equal points, because the order is non-strict", () => {
-    expect(() => load((c) => (c.rolePoints.back_end = 0.15))).not.toThrow();
+    expect(() => load((c) => (c.rolePoints.full_stack = 0.15))).not.toThrow();
     expect(() => load((c) => (c.workPoints.remote = 0.1))).not.toThrow();
   });
 
   it.each([
     [
-      "back-end above full-stack",
-      (c: typeof base) => (c.rolePoints.back_end = 0.2),
+      "full-stack above backend",
+      (c: typeof base) => (c.rolePoints.full_stack = 0.2),
     ],
     [
-      "front-end above back-end",
-      (c: typeof base) => (c.rolePoints.front_end = 0.11),
+      "reliability above full-stack",
+      (c: typeof base) => (c.rolePoints.reliability = 0.11),
     ],
     [
-      "cloud/ops above front-end",
-      (c: typeof base) => (c.rolePoints.cloud_ops = 0.06),
+      "operations above reliability",
+      (c: typeof base) => (c.rolePoints.cloud_ops = 0.09),
     ],
     [
-      "support above cloud/ops",
+      "frontend above operations",
+      (c: typeof base) => (c.rolePoints.front_end = 0.06),
+    ],
+    [
+      "support above frontend",
       (c: typeof base) => (c.rolePoints.support = 0.03),
     ],
     ["other above support", (c: typeof base) => (c.rolePoints.other = 0.01)],
@@ -67,6 +73,9 @@ describe("loadTierConfig", () => {
 
   it("rejects thresholds out of order, weights out of range and missing keys", () => {
     expect(() => load((c) => (c.thresholds.b = 0.95))).toThrow(/thresholds/);
+    expect(() => load((c) => (c.aiAssistedPoints = -1))).toThrow(
+      /aiAssistedPoints/,
+    );
     expect(() => load((c) => (c.scoreWeight = 1.2))).toThrow(/scoreWeight/);
     expect(() => load((c) => (c.capThresholds.us_only = 2))).toThrow(/us_only/);
     expect(() =>
@@ -83,6 +92,7 @@ describe("loadTierConfig", () => {
     );
     const { config } = loadTierConfig(raw);
     expect(Object.keys(config).sort()).toEqual([
+      "aiAssistedPoints",
       "capThresholds",
       "rolePoints",
       "scoreWeight",

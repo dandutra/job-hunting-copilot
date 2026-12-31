@@ -22,11 +22,13 @@ const daysAgo = (n: number) => new Date(NOW.getTime() - n * DAY);
 const { config } = loadTierConfig(
   JSON.stringify({
     scoreWeight: 0.6,
+    aiAssistedPoints: 0.16,
     rolePoints: {
-      full_stack: 0.15,
-      back_end: 0.1,
-      front_end: 0.05,
-      cloud_ops: 0.02,
+      back_end: 0.15,
+      full_stack: 0.1,
+      reliability: 0.08,
+      cloud_ops: 0.05,
+      front_end: 0.02,
       support: 0,
       other: 0,
     },
@@ -327,8 +329,25 @@ describe("feed endpoints", () => {
         "role_family",
         "work_arrangement",
       ]);
-      expect(res.body.why.total).toBeCloseTo(1.2);
+      expect(res.body.why.total).toBeCloseTo(1.25);
       expect(res.body.why.stale).toBe(false);
+    });
+
+    it("shows AI-assisted points separately from AI product work", async () => {
+      const id = await seedPosting(prisma, {
+        tier: "A",
+        answers: {
+          ...answers,
+          ai_assisted: { choice: "explicit" },
+          ai_product: { choice: "integration" },
+        },
+      });
+      const res = await get(`/postings/${id}`);
+      expect(res.body.why.total).toBeCloseTo(1.41);
+      expect(res.body.why.factors.slice(-2)).toEqual([
+        { factor: "ai_assisted", answer: "explicit", points: 0.16 },
+        { factor: "ai_product", answer: "integration", points: 0 },
+      ]);
     });
 
     it("marks the points stale when the config changed since the Tier was computed", async () => {

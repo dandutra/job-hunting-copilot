@@ -51,6 +51,8 @@ const detail = (it: Item, over: Partial<Detail> = {}): Detail => ({
       { factor: "skills_covered", answer: "3 of 3", points: 0.6 },
       { factor: "level_match", answer: "3 of 3", points: 0.4 },
       { factor: "role_family", answer: "back_end", points: 0.1 },
+      { factor: "ai_assisted", answer: "unstated", points: 0 },
+      { factor: "ai_product", answer: "integration", points: 0 },
       { factor: "work_arrangement", answer: "hybrid", points: 0.1 },
     ],
     stale: false,
@@ -227,6 +229,8 @@ it("shows what the Posting detail needs", async () => {
   const link = screen.getByRole("link", { name: "greenhouse" });
   expect(link.getAttribute("href")).toBe("https://example.com/x");
   expect(screen.getByText(/adzuna/)).toBeTruthy();
+  expect(screen.getByText(/AI-assisted development.*not stated/)).toBeTruthy();
+  expect(screen.getByText(/AI product work.*model integration/)).toBeTruthy();
   expect(screen.getByText(/Skills covered/)).toBeTruthy();
 });
 

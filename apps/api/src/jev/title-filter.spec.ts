@@ -10,6 +10,14 @@ import {
 describe("titlePasses, with the committed config", () => {
   it.each([
     "AI Software Engineer",
+    "AI Engineer",
+    "AI-Native UI Developer",
+    "Forward Deployed Engineer",
+    "Forward Deployed Software Engineer",
+    "FDE",
+    "AI Agent Builder - Junior Engineer",
+    "AI Agent Engineer",
+    "AI Product Engineer",
     "Python Full Stack Developer – GenAI",
     "AI & Automation Engineer (Enterprise)",
     "Member of Technical Staff, Agent Code",
@@ -41,6 +49,9 @@ describe("titlePasses, with the committed config", () => {
     "Staff Engineer",
     "Senior Member of Technical Staff",
     "Senior SRE",
+    "Senior AI Agent Engineer",
+    "Sr. FDE",
+    "FDEquipment",
     "Staff Engineer, Software",
     // Machine learning is a different kind of work.
     "ML Software Engineer, Routing",
@@ -112,6 +123,12 @@ describe("the committed config", () => {
       "full stack developer",
       "AI engineer",
       "AI developer",
+      "forward deployed engineer",
+      "forward deployed software engineer",
+      "AI agent builder",
+      "AI agent engineer",
+      "AI product engineer",
+      "AI-native",
     ]);
   });
 });

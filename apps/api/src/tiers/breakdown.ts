@@ -2,7 +2,13 @@ import { invalidAnswers, SCORE_LEVELS } from "../jev/question-set";
 import { TierConfig } from "./tier-config";
 
 export interface Factor {
-  factor: "skills_covered" | "level_match" | "role_family" | "work_arrangement";
+  factor:
+    | "skills_covered"
+    | "level_match"
+    | "role_family"
+    | "work_arrangement"
+    | "ai_assisted"
+    | "ai_product";
   answer: string;
   points: number;
 }
@@ -19,12 +25,17 @@ type Obj = Record<string, Record<string, unknown>>;
 const unit = (name: keyof typeof SCORE_LEVELS, score: number) =>
   score / (SCORE_LEVELS[name].length - 1);
 
-// The same arithmetic as computeTotal, split by factor so the screen can show where the points came from.
+// Scoring and the feed share one calculation.
 export function tierBreakdown(
   answers: unknown,
   config: TierConfig,
 ): Breakdown | null {
   if (invalidAnswers(answers)) return null;
+  return scoreFactors(answers, config);
+}
+
+// Caller validates the response before scoring.
+export function scoreFactors(answers: unknown, config: TierConfig): Breakdown {
   const a = answers as Obj;
   const skills = a.skills_covered.score as number;
   const level = a.level_match.score as number;
@@ -51,6 +62,23 @@ export function tierBreakdown(
           : config.workPoints[work as keyof TierConfig["workPoints"]],
     },
   ];
+  if (a.ai_assisted) {
+    // Preference points only apply from the "most core skills" and comparable level bands.
+    const bonus =
+      a.ai_assisted.choice === "explicit" && skills >= 2 && level >= 2;
+    factors.push(
+      {
+        factor: "ai_assisted",
+        answer: a.ai_assisted.choice as string,
+        points: bonus ? config.aiAssistedPoints : 0,
+      },
+      {
+        factor: "ai_product",
+        answer: a.ai_product.choice as string,
+        points: 0,
+      },
+    );
+  }
   return {
     total: factors.reduce((s, f) => s + f.points, 0),
     roleFamily: role,

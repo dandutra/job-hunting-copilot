@@ -12,6 +12,7 @@ type Work = Exclude<(typeof WORK_ARRANGEMENTS)[number], "not_stated">;
 export interface TierConfig {
   // Share of the combined Score that skills covered gets; level match gets the rest.
   scoreWeight: number;
+  aiAssistedPoints: number;
   rolePoints: Record<Role, number>;
   // not_stated is not a key: it always adds zero.
   workPoints: Record<Work, number>;
@@ -20,14 +21,7 @@ export interface TierConfig {
   thresholds: { a: number; b: number };
 }
 
-const ROLE_ORDER = [
-  "full_stack",
-  "back_end",
-  "front_end",
-  "cloud_ops",
-  "support",
-  "other",
-] as const;
+const ROLE_ORDER = ROLE_FAMILIES;
 const WORK_ORDER = ["hybrid", "remote", "on_site"] as const;
 
 function isObject(v: unknown): v is Record<string, unknown> {
@@ -77,6 +71,7 @@ export function loadTierConfig(raw: string): {
   if (!isObject(json)) throw new Error("tier config: must be an object");
   const config: TierConfig = {
     scoreWeight: num(json.scoreWeight, "scoreWeight", 0, 1),
+    aiAssistedPoints: num(json.aiAssistedPoints, "aiAssistedPoints", 0, 1),
     rolePoints: group(json.rolePoints, "rolePoints", ROLE_ORDER, 0, 1),
     workPoints: group(json.workPoints, "workPoints", WORK_ORDER, 0, 1),
     capThresholds: group(json.capThresholds, "capThresholds", CAP_NAMES, 0, 1),

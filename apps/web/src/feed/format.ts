@@ -28,6 +28,12 @@ const WORDS: Record<string, string> = {
   back_end: "back-end",
   front_end: "front-end",
   cloud_ops: "cloud/ops",
+  reliability: "reliability/platform",
+  explicit: "explicit",
+  unstated: "not stated",
+  integration: "model integration",
+  training: "model training",
+  both: "integration and training",
   on_site: "on-site",
   not_stated: "not stated",
 };
@@ -36,6 +42,8 @@ export const word = (v: string) => WORDS[v] ?? v;
 const FACTOR_LABELS: Record<string, string> = {
   skills_covered: "Skills covered",
   level_match: "Level match",
+  ai_assisted: "AI-assisted development",
+  ai_product: "AI product work",
   role_family: "Role family",
   work_arrangement: "Work arrangement",
 };

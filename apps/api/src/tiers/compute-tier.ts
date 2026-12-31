@@ -1,9 +1,5 @@
-import {
-  CAP_NAMES,
-  CapName,
-  invalidAnswers,
-  SCORE_LEVELS,
-} from "../jev/question-set";
+import { CAP_NAMES, CapName, invalidAnswers } from "../jev/question-set";
+import { scoreFactors } from "./breakdown";
 import { TierConfig } from "./tier-config";
 
 export type Tier = "A" | "B" | "C";
@@ -16,27 +12,11 @@ export interface TierResult {
 
 type Obj = Record<string, Record<string, unknown>>;
 
-const unit = (name: keyof typeof SCORE_LEVELS, score: number) =>
-  score / (SCORE_LEVELS[name].length - 1);
-
 // The total before caps. A Posting held at C still has its total, so tuning can see how strong it was.
 export function computeTotal(answers: unknown, config: TierConfig): number {
   const problem = invalidAnswers(answers);
   if (problem) throw new Error(problem);
-  const a = answers as Obj;
-  const skills = unit("skills_covered", a.skills_covered.score as number);
-  const level = unit("level_match", a.level_match.score as number);
-  const combined =
-    config.scoreWeight * skills + (1 - config.scoreWeight) * level;
-  const role =
-    config.rolePoints[a.role_family.choice as keyof TierConfig["rolePoints"]];
-  const work =
-    a.work_arrangement.choice === "not_stated"
-      ? 0
-      : config.workPoints[
-          a.work_arrangement.choice as keyof TierConfig["workPoints"]
-        ];
-  return combined + role + work;
+  return scoreFactors(answers, config).total;
 }
 
 export function capsApplied(answers: unknown, config: TierConfig): CapName[] {

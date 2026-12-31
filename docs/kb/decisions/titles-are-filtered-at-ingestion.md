@@ -3,7 +3,7 @@ type: decision
 title: Titles are filtered at ingestion
 description: Every adapter's rows pass the Title filter, an include list and an exclude list in config/title-filter.json, before matching, after the full listing is read; a failing row is never stored, and a stored Posting that fails loses its Tier.
 tags: [ingestion, jev, feed]
-sources: ["#123", "#124"]
+sources: ["#123", "#124", "#157"]
 generated:
   by: claude-opus-5-5
   at: 2026-11-20T15:00:00-05:00
@@ -19,4 +19,10 @@ The filter reads the full listing and never uses an ATS's own search. A searched
 
 JobSpy searches LinkedIn and Indeed for a short `searchTerms` list in the same file, kept apart from the include list because a search term must find rows on a board, while an include phrase only has to recognize a title. The terms go in one `OR` query per board, or rotate hourly on a board that ignores `OR` (the live check in [JobSpy scrape service](../gotchas/jobspy-scrape-service.md) records which).
 
-Machine learning roles are excluded on purpose: the user considers them a different kind of work. The AI-enabled developer group of include phrases covers developers who build on AI models. It is not a Role family yet. If the user wants these roles ranked above others, it can become one later, which changes Jev's question set and the tier config and means judging Postings again.
+Machine learning roles are excluded on purpose: the user considers them a different kind of work. The AI-enabled developer group of include phrases covers developers who build on AI models. The title alone cannot establish the development workflow.
+
+## Amendment 2026-12-31
+
+Keep AI Engineer and Forward Deployed Engineer eligible for review. The include list also recognizes FDE as a whole word, AI Agent Builder, AI Agent Engineer and AI Product Engineer. FDE alone is ambiguous. The broader search trades some precision for discovery. Existing exclusions still win, including ML in AI/ML Engineer. The JobSpy query adds the long forms and AI-native. The earlier five-term board check does not establish recall for the expanded query. Assess discovery separately because a rejected title never reaches calibration.
+
+Jev asks about AI-assisted development across all Role families. See [Tier scoring](../gotchas/tier-scoring.md).

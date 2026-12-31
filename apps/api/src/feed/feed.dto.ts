@@ -61,7 +61,14 @@ export class FeedItemDto extends PostingCoreDto {
 
 export class FactorDto {
   @ApiProperty({
-    enum: ["skills_covered", "level_match", "role_family", "work_arrangement"],
+    enum: [
+      "skills_covered",
+      "level_match",
+      "role_family",
+      "work_arrangement",
+      "ai_assisted",
+      "ai_product",
+    ],
   })
   factor!: string;
   @ApiProperty({ description: "What Jev answered, as text." }) answer!: string;

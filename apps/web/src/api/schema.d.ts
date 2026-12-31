@@ -800,7 +800,7 @@ export interface components {
         };
         FactorDto: {
             /** @enum {string} */
-            factor: "skills_covered" | "level_match" | "role_family" | "work_arrangement";
+            factor: "skills_covered" | "level_match" | "role_family" | "work_arrangement" | "ai_assisted" | "ai_product";
             /** @description What Jev answered, as text. */
             answer: string;
             points: number;

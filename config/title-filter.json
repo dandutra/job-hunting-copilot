@@ -30,6 +30,10 @@
     "AI solution engineer",
     "AI automation engineer",
     "forward deployed engineer",
+    "FDE",
+    "AI agent builder",
+    "AI agent engineer",
+    "AI product engineer",
     "member of technical staff"
   ],
   "exclude": [
@@ -71,6 +75,12 @@
     "software engineer",
     "full stack developer",
     "AI engineer",
-    "AI developer"
+    "AI developer",
+    "forward deployed engineer",
+    "forward deployed software engineer",
+    "AI agent builder",
+    "AI agent engineer",
+    "AI product engineer",
+    "AI-native"
   ]
 }
