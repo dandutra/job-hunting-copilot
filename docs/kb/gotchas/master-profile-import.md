@@ -3,9 +3,10 @@ type: gotcha
 title: Master profile import
 description: How PUT /master-profile and pnpm profile:import decide what to store, and what they leave unchecked.
 tags: [tailoring, privacy, api]
-sources: ["#27"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/27
 generated:
-  by: claude-opus-5-5
+  by: claude-code/claude-opus-5-5
   at: 2026-11-07T10:30:00-05:00
 ---
 

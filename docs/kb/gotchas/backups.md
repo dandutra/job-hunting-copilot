@@ -3,9 +3,10 @@ type: gotcha
 title: Backups
 description: Details of backup.sh, restore-drill.sh and their test that look odd or would break a change, such as the signed curl upload, the test server that skips signature checks and the pre-deploy dump's volume check.
 tags: [backups, ops, deploy]
-sources: ["#38"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/38
 generated:
-  by: claude-opus-5-5
+  by: claude-code/claude-opus-5-5
   at: 2026-11-09T18:00:00-05:00
 ---
 

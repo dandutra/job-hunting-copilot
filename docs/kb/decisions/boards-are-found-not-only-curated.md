@@ -3,9 +3,10 @@ type: decision
 title: Boards are found, not only curated
 description: A Company with no board gets one from a stored apply link, so the polled boards grow past the curated CSV; a curated row outranks a found board, and the seed never clears a found one.
 tags: [ingestion, companies]
-sources: ["#130"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/130
 generated:
-  by: claude-sonnet-5-5
+  by: claude-code/claude-sonnet-5-5
   at: 2026-11-23T12:00:00-05:00
 ---
 

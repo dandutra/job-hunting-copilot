@@ -3,9 +3,10 @@ type: gotcha
 title: Label queue screen
 description: How the Label queue screen counts a batch, handles undo, keys and API errors, and what it never renders.
 tags: [web, calibration, labels]
-sources: ["#63"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/63
 generated:
-  by: claude-sonnet-5-5
+  by: claude-code/claude-sonnet-5-5
   at: 2026-11-11T14:30:00-05:00
 ---
 The screen is `apps/web/src/labels/LabelScreen.tsx`, mounted at `/labels`. It renders only the fields of `GET /label-queue/next` and nothing Tier-derived, and a test fails if the word "tier" or a `tier` class appears.

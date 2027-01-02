@@ -3,9 +3,11 @@ type: decision
 title: Merges need certain evidence
 description: Two Sightings merge automatically only on an exact key or near-identical text; anything weaker stays apart as a Lookalike, and every automatic merge is logged, with only the non-exact ones waiting for review.
 tags: [ingestion, matching]
-sources: ["#10", "#12"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/10
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/12
 generated:
-  by: claude-opus-5-5
+  by: claude-code/claude-opus-5-5
   at: 2026-10-30T14:25:00-04:00
 ---
 

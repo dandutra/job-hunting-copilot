@@ -3,9 +3,14 @@ type: gotcha
 title: Master profile schema package
 description: How packages/master-profile validates, what it reports before it stops, and what fitSummary leaves out.
 tags: [tailoring, privacy]
-sources: ["#26", "#82", "#27", "#59", "#154"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/26
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/82
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/27
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/59
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/154
 generated:
-  by: claude-sonnet-5-5
+  by: claude-code/claude-sonnet-5-5
   at: 2026-11-04T08:40:00-05:00
 ---
 

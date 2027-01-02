@@ -3,9 +3,16 @@ type: gotcha
 title: Jev judgement of a Posting
 description: How the Jev runner decides what to judge, which window, cap and failure rules limit it, what it stores, and what never reaches the log.
 tags: [jev, privacy]
-sources: ["#29", "#113", "#114", "#123", "#124", "#136", "#146"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/29
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/113
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/114
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/123
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/124
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/136
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/146
 generated:
-  by: claude-sonnet-5-5
+  by: claude-code/claude-sonnet-5-5
   at: 2026-11-10T15:30:00-05:00
 ---
 

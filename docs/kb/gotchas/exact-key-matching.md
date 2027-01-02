@@ -1,11 +1,13 @@
 ---
 type: gotcha
 title: Exact-key matching rules
-description: Where the exact-key matcher departs from a plain key lookup: the board veto, the Workday suffix strip, the 30-day window with no unique key, and where Posting fields come from.
+description: "Where the exact-key matcher departs from a plain key lookup: the board veto, the Workday suffix strip, the 30-day window with no unique key, and where Posting fields come from."
 tags: [ingestion, matching]
-sources: ["#23", "#130"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/23
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/130
 generated:
-  by: claude-sonnet-5-5
+  by: claude-code/claude-sonnet-5-5
   at: 2026-11-02T18:00:00-05:00
 ---
 

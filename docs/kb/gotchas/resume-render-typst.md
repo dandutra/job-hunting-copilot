@@ -3,9 +3,13 @@ type: gotcha
 title: Resume render package and Typst
 description: Installing the pinned Typst, how CI checks it, and what packages/resume-render does that its code does not explain, for the resume and the cover letter.
 tags: [resume, cover-letter, rendering, ci]
-sources: ["#41", "#60", "#43", "#42"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/41
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/60
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/43
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/42
 generated:
-  by: claude-sonnet-5-5
+  by: claude-code/claude-sonnet-5-5
   at: 2026-11-19T12:00:00-05:00
 ---
 

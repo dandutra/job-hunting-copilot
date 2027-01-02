@@ -3,9 +3,10 @@ type: runbook
 title: Back up, run the restore drill and restore
 description: How nightly and pre-deploy dumps are made and encrypted, the one-time setup, the restore drill on the Mac, and a full restore onto a new Droplet.
 tags: [backups, ops, deploy]
-sources: ["#38"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/38
 generated:
-  by: claude-opus-5-5
+  by: claude-code/claude-opus-5-5
   at: 2026-11-09T18:00:00-05:00
 ---
 

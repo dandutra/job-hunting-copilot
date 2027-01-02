@@ -1,11 +1,15 @@
 ---
 type: gotcha
 title: JobSpy scrape service
-description: What POST /scrape promises and where JobSpy surprises it: errors by board, no descriptions on LinkedIn, proxies from the environment, and fixtures that were not recorded from a run.
+description: "What POST /scrape promises and where JobSpy surprises it: errors by board, no descriptions on LinkedIn, proxies from the environment, and fixtures that were not recorded from a run."
 tags: [ingestion, jobspy]
-sources: ["#19", "#124", "#129", "#136"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/19
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/124
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/129
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/136
 generated:
-  by: claude-opus-5-5
+  by: claude-code/claude-opus-5-5
   at: 2026-11-03T18:30:00-05:00
 ---
 

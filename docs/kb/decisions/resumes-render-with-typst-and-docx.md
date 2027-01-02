@@ -3,9 +3,10 @@ type: decision
 title: Resumes render with Typst and docx
 description: One typed model feeds two small renderers, the Typst CLI for PDF and the docx npm package for DOCX; Chromium and LibreOffice stay out, and no real ATS has tested the output yet.
 tags: [tailoring, stack]
-sources: ["#14"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/14
 generated:
-  by: claude-opus-5-5
+  by: claude-code/claude-opus-5-5
   at: 2026-11-02T16:35:00-05:00
 ---
 

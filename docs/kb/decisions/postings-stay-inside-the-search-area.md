@@ -3,9 +3,11 @@ type: decision
 title: Postings stay inside the Search area
 description: Every Job source adapter drops rows outside the Search area before matching, so out-of-area jobs are never stored, and a board job that leaves the area counts as missing.
 tags: [ingestion, feed]
-sources: ["#67", "#136"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/67
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/136
 generated:
-  by: claude-opus-5-5
+  by: claude-code/claude-opus-5-5
   at: 2026-11-05T15:00:00-05:00
 ---
 

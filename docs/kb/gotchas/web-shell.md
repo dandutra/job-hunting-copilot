@@ -3,9 +3,11 @@ type: gotcha
 title: Web app shell and Tier colors
 description: How routing, deep links and the Tier color tokens work in apps/web, and what a screen ticket must reuse.
 tags: [web, tiers]
-sources: ["#61", "#43"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/61
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/43
 generated:
-  by: claude-sonnet-5-5
+  by: claude-code/claude-sonnet-5-5
   at: 2026-11-19T12:00:00-05:00
 ---
 

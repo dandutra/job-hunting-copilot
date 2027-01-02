@@ -4,9 +4,10 @@ title: SmartRecruiters posting API
 description: A paged GET list of a company's postings plus one detail call for the description and URL; the Search area is judged from fullLocation, never from country.
 resource: https://api.smartrecruiters.com/v1/companies/{slug}/postings
 tags: [ingestion, ats]
-sources: ["#76"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/76
 generated:
-  by: claude-sonnet-5-5
+  by: claude-code/claude-sonnet-5-5
   at: 2026-11-23T14:45:00-05:00
 ---
 

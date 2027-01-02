@@ -3,9 +3,10 @@ type: gotcha
 title: API contract pipeline
 description: How the committed OpenAPI specs and generated types stay in step, and where the pipeline bends around the pinned toolchain.
 tags: [tooling, api]
-sources: ["#20"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/20
 generated:
-  by: claude-sonnet-5-5
+  by: claude-code/claude-sonnet-5-5
   at: 2026-11-04T15:00:00-05:00
 ---
 

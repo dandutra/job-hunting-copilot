@@ -3,9 +3,11 @@ type: decision
 title: The app has no public address
 description: The UI and API are reachable only over Tailscale from the user's Mac, the Droplet accepts no inbound traffic, and the API rejects any request without the user's Tailscale identity.
 tags: [deploy, security, ops]
-sources: ["#17", "#8"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/17
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/8
 generated:
-  by: claude-opus-5-5
+  by: claude-code/claude-opus-5-5
   at: 2026-11-02T13:50:00-05:00
 ---
 

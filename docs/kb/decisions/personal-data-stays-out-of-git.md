@@ -4,7 +4,7 @@ title: Personal data stays out of git
 description: The repo is public from the first commit, so the Master profile, Tailored resumes, alert emails and Jev labels live only in the database and a gitignored data/ folder.
 tags: [privacy, portfolio]
 generated:
-  by: claude-opus-5-5
+  by: claude-code/claude-opus-5-5
   at: 2026-10-29T15:00:00-04:00
 ---
 

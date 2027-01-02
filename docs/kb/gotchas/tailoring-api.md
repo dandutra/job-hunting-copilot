@@ -3,9 +3,13 @@ type: gotcha
 title: Tailoring API
 description: How the draft endpoints store, supersede, approve, render and reject Tailored resumes, what rule 6 does on approve, and which routes return the posting text and the rendered files.
 tags: [tailoring, api, privacy, rendering]
-sources: ["#57", "#58", "#82", "#43"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/57
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/58
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/82
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/43
 generated:
-  by: claude-sonnet-5-5
+  by: claude-code/claude-sonnet-5-5
   at: 2026-11-19T12:00:00-05:00
 ---
 

@@ -3,9 +3,13 @@ type: gotcha
 title: The /tailor skill
 description: How the default local /tailor flow and its tailor.mjs subcommands check the profile, the draft and the saved .docx, what bites in them, and what stays in --api mode.
 tags: [tailoring, privacy]
-sources: ["#59", "#110", "#149", "#154"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/59
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/110
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/149
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/154
 generated:
-  by: claude-sonnet-5-5
+  by: claude-code/claude-sonnet-5-5
   at: 2026-11-26T12:00:00-05:00
 ---
 

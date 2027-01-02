@@ -4,9 +4,10 @@ title: Ashby job board API
 description: One unauthenticated GET returns an Ashby board; publishedAt resets on a republish and isRemote is not a safe sign of remote.
 resource: https://api.ashbyhq.com/posting-api/job-board/{slug}
 tags: [ingestion, ats]
-sources: ["#72"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/72
 generated:
-  by: claude-sonnet-5-5
+  by: claude-code/claude-sonnet-5-5
   at: 2026-11-09T10:00:00-05:00
 ---
 

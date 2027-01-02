@@ -3,9 +3,12 @@ type: gotcha
 title: Company names and Watched boards
 description: Name normalization strips "Canada" even from "Royal Bank of Canada", so such a name needs a seed alias, only five ATSes count as pollable, and a found board survives the seed unless a verified CSV row claims its pair.
 tags: [companies, ingestion]
-sources: ["#22", "#73", "#130"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/22
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/73
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/130
 generated:
-  by: claude-opus-5-5
+  by: claude-code/claude-opus-5-5
   at: 2026-11-09T12:00:00-05:00
 ---
 
