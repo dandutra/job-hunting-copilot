@@ -13,6 +13,10 @@ const HOST_ONLY = [
   "RESTORE_KEY_ID", // deploy/restore-drill.sh on the Mac
   "RESTORE_KEY",
   "RESTORE_AGE_IDENTITY_FILE",
+  "APIFY_TOKEN", // pnpm --filter api apify:compare
+  "APIFY_MAX_RUN_CHARGE_USD",
+  "APIFY_CYCLE_BUDGET_USD",
+  "APIFY_BILLING_CYCLE_DAY",
 ];
 // deploy.sh sets IMAGE_TAG from its argument, and Compose defaults the other two.
 const NOT_WRITTEN = new Set(["IMAGE_TAG", "POSTGRES_USER", "POSTGRES_DB"]);

@@ -64,6 +64,11 @@ export function jobspyConfigFromEnv(
   };
 }
 
+// One quoted OR query of all the terms; Indeed matches unquoted words anywhere in a posting.
+export function orQuery(searchTerms: string[]): string {
+  return searchTerms.map((t) => `"${t}"`).join(" OR ");
+}
+
 // JobSpy ids look like "li-123" and "in-abc"; the listing key is "<site>:<id without prefix>".
 const ID_PREFIX = /^[a-z]+-/;
 
@@ -146,7 +151,7 @@ export class JobspyAdapter extends JobSourceAdapter {
   private async scrape(window: PollWindow): Promise<ScrapeResponse | string> {
     const body: ScrapeRequest = {
       site: this.config.site,
-      search_term: this.config.searchTerms.map((t) => `"${t}"`).join(" OR "),
+      search_term: orQuery(this.config.searchTerms),
       location: this.config.location,
       hours_old: Math.max(
         1,

@@ -16,6 +16,7 @@ export async function resetTestDb(prisma: PrismaService): Promise<void> {
   await prisma.tailoredResume.deleteMany();
   await prisma.jevJudgement.deleteMany();
   await prisma.ingestCursor.deleteMany();
+  await prisma.apifyRun.deleteMany();
   await prisma.posting.deleteMany();
   await prisma.company.deleteMany();
   await prisma.masterProfileVersion.deleteMany();
