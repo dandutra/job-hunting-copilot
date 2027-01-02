@@ -4,7 +4,7 @@ title: TypeScript stack with a Python worker
 description: React (Vite), NestJS and Postgres, plus a Python worker because JobSpy is a Python library.
 tags: [stack, portfolio]
 generated:
-  by: claude-opus-5-5
+  by: claude-code/claude-opus-5-5
   at: 2026-10-29T15:00:00-04:00
 ---
 

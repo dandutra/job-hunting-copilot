@@ -4,9 +4,10 @@ title: Google Jobs through JobSpy
 description: Not polled. Google serves JobSpy a JavaScript-only page, so every search returns no rows from the Mac and the Droplet alike; a newer JobSpy has the same Google code.
 resource: https://www.google.com/search?udm=8
 tags: [ingestion, jobspy, not-polled]
-sources: ["#129"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/129
 generated:
-  by: claude-opus-5-5
+  by: claude-code/claude-opus-5-5
   at: 2026-11-24T12:00:00-05:00
 ---
 

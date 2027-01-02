@@ -4,7 +4,7 @@ title: Form filling adopts Simplify
 description: No autofill of our own; the app hands over files, form answers come from `/tailor` sessions, and the Simplify extension fills the form.
 tags: [applying, scope]
 generated:
-  by: claude-opus-5-5
+  by: claude-code/claude-opus-5-5
   at: 2026-10-29T15:00:00-04:00
 ---
 

@@ -3,9 +3,12 @@ type: decision
 title: Resumes follow Canadian conventions
 description: A Tailored resume is one page in Word with no text below 11 pt, with a bulleted Highlights of Qualifications, plain-language bullets in action, how, result form, and an order set by the Posting's main theme.
 tags: [tailoring, rendering]
-sources: ["#59", "docs/research/canadian-resume-conventions.md", "docs/research/workday-ats.md"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/59
+  - resource: https://github.com/dandutra/job-hunting-copilot/blob/main/docs/research/canadian-resume-conventions.md
+  - resource: https://github.com/dandutra/job-hunting-copilot/blob/main/docs/research/workday-ats.md
 generated:
-  by: claude-opus-5-5
+  by: claude-code/claude-opus-5-5
   at: 2026-11-06T14:00:00-05:00
 ---
 

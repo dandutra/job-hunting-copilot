@@ -1,11 +1,15 @@
 ---
 type: decision
 title: Tailoring is gated by the API
-description: The /tailor skill writes only reworded text and Entry choices, the API's Trace check is the only gate on what gets stored, and the Claim review never sees the Posting; a draft the user edits is a new draft and is checked again.
+description: The /tailor skill writes only reworded text and Entry choices, the API's Trace check is the only gate on what gets stored, a local run stores nothing and runs the same check on the Mac, and the Claim review never sees the Posting; a draft the user edits is a new draft and is checked again.
 tags: [tailoring, privacy]
-sources: ["#15", "#59", "#149", "#150"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/15
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/59
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/149
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/150
 generated:
-  by: claude-opus-5-5
+  by: claude-code/claude-opus-5-5
   at: 2026-11-04T12:00:00-05:00
 ---
 

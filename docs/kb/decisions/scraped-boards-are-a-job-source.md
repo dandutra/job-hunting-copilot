@@ -4,7 +4,7 @@ title: Scraped boards are a job source
 description: JobSpy covers LinkedIn and Indeed with the ToS risk accepted, next to ATS boards, alert emails and Adzuna.
 tags: [ingestion, job-source, scope]
 generated:
-  by: claude-opus-5-5
+  by: claude-code/claude-opus-5-5
   at: 2026-10-29T15:00:00-04:00
 sources:
   - resource: https://github.com/speedyapply/JobSpy

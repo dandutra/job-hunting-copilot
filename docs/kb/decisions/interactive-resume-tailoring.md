@@ -1,11 +1,11 @@
 ---
-type: proposal
+type: decision
 status: draft
 title: Interactive resume tailoring in the app
-description: Generate a verified first draft from a Posting and let the applicant keep, swap or rewrite individual lines without a conversation.
+description: This deferred proposal explores one-click drafting, optional line and section approvals, and ranked alternatives backed by profile evidence.
 tags: [tailoring, review, rendering, privacy]
 generated:
-  by: codex
+  by: openai:codex
   at: 2027-01-02T14:19:26-05:00
 sources:
   - resource: https://github.com/dandutra/job-hunting-copilot/pull/164
@@ -16,6 +16,8 @@ sources:
     title: Guidelines for human-AI interaction
   - resource: https://www.cs.cmu.edu/afs/cs.cmu.edu/academic/class/15381-s01/public/www/lec/ir/jgc-ir-handout.pdf
     title: Diversity-based ranking and maximal marginal relevance
+  - resource: https://platform.claude.com/docs/en/build-with-claude/structured-outputs
+  - resource: https://platform.claude.com/docs/en/about-claude/pricing
 ---
 
 # Interactive resume tailoring in the app

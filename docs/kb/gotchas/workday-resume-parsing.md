@@ -3,9 +3,10 @@ type: gotcha
 title: Workday resume parsing
 description: What Workday's "Autofill with Resume" got wrong on a real application, and how the profile and rendered resumes avoid it.
 tags: [tailoring, rendering, ats]
-sources: ["docs/research/workday-ats.md"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/blob/main/docs/research/workday-ats.md
 generated:
-  by: claude-opus-5-5
+  by: claude-code/claude-opus-5-5
   at: 2026-11-06T13:30:00-05:00
 ---
 

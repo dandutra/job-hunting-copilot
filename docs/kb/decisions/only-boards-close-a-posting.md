@@ -3,9 +3,11 @@ type: decision
 title: Only boards close a Posting
 description: A Posting is Closed only on a Watched company board's evidence; any other Posting goes Stale after 30 days with no report and no board listing it, and both drop out of the feed without touching an Application.
 tags: [ingestion, feed]
-sources: ["#65", "#66"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/65
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/66
 generated:
-  by: claude-opus-5-5
+  by: claude-code/claude-opus-5-5
   at: 2026-11-05T12:00:00-05:00
 ---
 

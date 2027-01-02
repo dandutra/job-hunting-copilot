@@ -3,9 +3,12 @@ type: runbook
 title: Seed the production database
 description: How to run the Watched company seed against production from the Mac, through an SSH tunnel, after checking that no seed name would split a Company.
 tags: [ops, companies, ingestion]
-sources: ["#73", "#92", "#130"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/73
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/92
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/130
 generated:
-  by: claude-opus-5-5
+  by: claude-code/claude-opus-5-5
   at: 2026-11-09T16:00:00-05:00
 ---
 

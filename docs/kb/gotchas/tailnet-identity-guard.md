@@ -3,9 +3,10 @@ type: gotcha
 title: Tailnet identity guard
 description: How the global API guard decides who gets in, and what a change to nginx, Serve or the routes would break.
 tags: [security, deploy]
-sources: ["#37"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/37
 generated:
-  by: claude-sonnet-5-5
+  by: claude-code/claude-sonnet-5-5
   at: 2026-11-06T17:15:00-05:00
 ---
 

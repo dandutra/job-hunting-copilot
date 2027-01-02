@@ -3,9 +3,12 @@ type: gotcha
 title: Merge review API
 description: How splits, "not the same" pairs, hand merges and the reviewed flag behave, and what the review screen must know.
 tags: [matching, api]
-sources: ["#25", "#113", "#130"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/25
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/113
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/130
 generated:
-  by: claude-opus-5-5
+  by: claude-code/claude-opus-5-5
   at: 2026-11-19T16:00:00-05:00
 ---
 

@@ -3,9 +3,11 @@ type: runbook
 title: Deploy, roll back and rotate secrets
 description: How a push to main reaches the Droplet, how to deploy an earlier commit, the one-time GitHub and Tailscale setup, and how to rotate a secret.
 tags: [deploy, ops, ci]
-sources: ["#36", "#39"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/36
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/39
 generated:
-  by: claude-opus-5-5
+  by: claude-code/claude-opus-5-5
   at: 2026-11-06T15:00:00-05:00
 ---
 

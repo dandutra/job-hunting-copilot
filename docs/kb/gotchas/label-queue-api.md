@@ -3,9 +3,11 @@ type: gotcha
 title: Label queue and Feed correction API
 description: How the queue draws, what a batch is, when undo works, and where the phase dates and the Feed correction alert live.
 tags: [jev, calibration, api]
-sources: ["#31", "#119"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/31
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/119
 generated:
-  by: claude-sonnet-5-5
+  by: claude-code/claude-sonnet-5-5
   at: 2026-11-11T13:00:00-05:00
 ---
 

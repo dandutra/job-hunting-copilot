@@ -3,7 +3,7 @@ type: glossary
 title: Glossary
 description: The project's vocabulary, one word per concept.
 generated:
-  by: claude-opus-5-5
+  by: claude-code/claude-opus-5-5
   at: 2026-10-29T15:00:00-04:00
 ---
 

@@ -3,9 +3,12 @@ type: gotcha
 title: Text merges and Lookalikes
 description: How rule 3 and the Lookalike cases behave in the matcher, including the conservative choices the resolution left open and the guesses no real data has tested.
 tags: [ingestion, matching]
-sources: ["#24", "#136", "#138"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/24
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/136
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/138
 generated:
-  by: claude-sonnet-5-5
+  by: claude-code/claude-sonnet-5-5
   at: 2026-11-10T19:00:00-05:00
 ---
 
