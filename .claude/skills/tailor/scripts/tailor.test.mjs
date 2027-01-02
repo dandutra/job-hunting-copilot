@@ -420,3 +420,61 @@ test("fixed choices reject unknown keys, extra bullets, duplicates and restricte
     }
   }
 });
+
+test("preview isolates files and finish requires a complete current blind review", async () => {
+  const { cwd, folder, scratch } = workspace();
+  const preview = await run(cwd, "preview", folder, scratch);
+  assert.equal(preview.status, 0, preview.stderr);
+  const packet = JSON.parse(readFileSync(join(scratch, "review-packet.json"), "utf8"));
+  assert.ok(existsSync(join(scratch, packet.reviewId, RESUME)));
+  assert.match(packet.lines[0].cites[0].context, /volunteer/);
+  const passes = packet.lines.map(({ line }) => ({ line, status: "pass" }));
+  const write = (verdicts, reviewId = packet.reviewId) =>
+    writeFileSync(join(scratch, "verdicts-local.json"), JSON.stringify({ reviewId, verdicts }));
+  const finish = () => run(cwd, "finish", folder, scratch);
+  assert.equal((await finish()).status, 1);
+  for (const bad of [passes.slice(1), [...passes, passes[0]], [...passes.slice(1), passes[1]],
+    [{ ...passes[0], status: "overstatement" }, ...passes.slice(1)]]) {
+    write(bad);
+    assert.match((await finish()).stderr, /one pass/);
+  }
+  write(passes, "previous");
+  assert.match((await finish()).stderr, /stale review/);
+  write(passes);
+  const save = (draft) => writeFileSync(join(folder, "draft.json"), JSON.stringify(draft));
+  save(withDraft((d) => (d.summary[0].text += " Changed.")));
+  assert.match((await finish()).stderr, /stale review/);
+  save({ ...DRAFT, company: "Other" });
+  assert.match((await finish()).stderr, /preview inputs changed/);
+  assert.ok(!existsSync(join(folder, RESUME)));
+  save(DRAFT);
+  const done = await finish();
+  assert.equal(done.status, 0, done.stderr);
+  assert.match(done.stdout, /unmatched 0, orphaned skills 0/);
+  assert.ok(existsSync(join(folder, RESUME)));
+  assert.ok(existsSync(join(folder, "Sam-Sample-Cover-Letter.docx")));
+});
+
+test("preview refuses a skill backed only by the letter", async () => {
+  const draft = withDraft((d) => d.experiences[1].bullets.pop());
+  const { cwd, folder, scratch } = workspace({ draft });
+  assert.match((await run(cwd, "preview", folder, scratch)).stderr, /no visible resume evidence for S3/);
+  assert.ok(!existsSync(join(scratch, "review-packet.json")));
+});
+
+test("orphans ignores skills removed along with their supporting bullets", async () => {
+  const { cwd, folder } = workspace();
+  assert.equal((await run(cwd, "build", folder)).status, 0);
+  await editDocx(join(folder, RESUME), (xml) => dropParagraph(dropParagraph(xml, "Answered member emails"), "Customer support"));
+  assert.match((await run(cwd, "orphans", folder)).stdout, /unmatched 0, orphaned skills 0/);
+});
+
+test("another posting with the same title cannot overwrite a saved application", async () => {
+  const posting = { company: "Acme", title: "Backend", text: "Different posting" };
+  await withApi({ "/api/postings/8/tailoring-input": { posting } }, async (base) => {
+    const { cwd, folder } = workspace({ env: `COPILOT_API_URL=${base}\n` });
+    writeFileSync(join(folder, "posting.txt"), "Original");
+    assert.match((await run(cwd, "posting", "8")).stdout, /acme-backend-8/);
+    assert.equal(readFileSync(join(folder, "posting.txt"), "utf8"), "Original");
+  });
+});

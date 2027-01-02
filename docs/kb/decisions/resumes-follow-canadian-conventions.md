@@ -25,3 +25,7 @@ The first hand-tailored resume took 5 drafts. The first 3 used resume convention
 **The Posting's main theme sets the order.** The default order is Highlights, Experience, Projects, Skills, Education. The main theme leads the highlights and the bullets within each entry. Every skill listed has at least one bullet that shows it, because Waterloo names unsupported skills as a reason resumes are passed over.
 
 **The application form is part of the output.** Workday never fills Skills from a resume and asks for a plain-text role description for each Experience. A tailoring run also outputs the Skills list to type and a role description for each chosen Experience, both citing Facts. The description is prose about the work led by the Posting's theme, with no length target (#110). See [Workday resume parsing](../gotchas/workday-resume-parsing.md).
+
+## Phase B local workflow
+
+The [Phase B evaluation](../../research/tailor-phase-b.md) updates the local handoff described above. Choose a concise first draft, measure a disposable Word preview and resolve overflow before blind review. Routine cuts to a new draft are automatic. Use `--guided` for approval at each checkpoint. Preserve prior user edits. Keep one page, 11 pt minimum, four or more Highlights, the live profile, Trace, blind review and final human review. Local finish checks the verdicts and saved resume text. The API flow is unchanged.

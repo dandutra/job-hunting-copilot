@@ -33,6 +33,6 @@ Behaviour that bites if you don't know it. Read the ones for the area you touch.
 * [Master profile schema package](master-profile-schema-package.md) - How packages/master-profile validates, what it reports before it stops, and what fitSummary leaves out.
 * [Master profile import](master-profile-import.md) - How PUT /master-profile and pnpm profile:import decide what to store, and what they leave unchecked.
 * [Tailoring API](tailoring-api.md) - How the draft endpoints store, supersede, approve, render and reject Tailored resumes, what rule 6 does on approve, and which routes return the posting text and the rendered files.
-* [The /tailor skill](tailor-skill.md) - How the default local /tailor flow and its tailor.mjs subcommands check the profile, the draft and the saved .docx, what bites in them, and what stays in --api mode.
+* [The /tailor skill](tailor-skill.md) - The /tailor skill covers local preview, Word measurement, blind review, checked delivery, guided revisions and the separate API flow.
 * [Resume render package and Typst](resume-render-typst.md) - Installing the pinned Typst, how CI checks it, and what packages/resume-render does that its code does not explain, for the resume and the cover letter.
 * [Workday resume parsing](workday-resume-parsing.md) - What Workday's "Autofill with Resume" got wrong on a real application, and how the profile and rendered resumes avoid it.

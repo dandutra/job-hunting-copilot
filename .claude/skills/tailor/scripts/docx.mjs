@@ -214,7 +214,7 @@ async function build(folder, force) {
     for (const [file] of outputs) {
       if (await editedByUser(join(folder, file))) {
         console.error(
-          `${file} was edited after the last build. Copy its edits into draft.md (docx.mjs text), then build with --force.`,
+          `${file} was edited after the last build. Reconcile edits in draft.json and review again. Use --force only with permission.`,
         );
         process.exit(4);
       }
