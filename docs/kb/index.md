@@ -26,4 +26,4 @@ Glossary: [glossary.md](glossary.md)
 * [Decisions](decisions/index.md) - choices about the stack, hosting, ingestion, Tiers and tailoring, with what was rejected
 * [Gotchas](gotchas/index.md) - what bites in tooling and operations, ingestion and matching, Tiers and the web app, and tailoring and resumes
 * [Job sources](job-sources/index.md) - the Greenhouse, Lever, Ashby, Workday, SmartRecruiters and Google Jobs access methods
-* [Runbooks](runbooks/index.md) - provisioning, deploying, seeding, backup and restore
+* [Runbooks](runbooks/index.md) - provisioning, deploying, seeding, backup and restore, and the Apify comparison

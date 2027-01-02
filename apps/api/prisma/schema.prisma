@@ -322,3 +322,22 @@ model FeedCorrection {
   @@index([createdAt])
   @@map("feed_correction")
 }
+
+// One paid Apify search: the spend reservation made before launch, and the charge once known. An open row (no closedAt) blocks a new launch for its searchKey.
+model ApifyRun {
+  id               Int       @id @default(autoincrement())
+  searchKey        String    @map("search_key")
+  limit            Int
+  // Null while the launch is unconfirmed: the run may or may not exist at Apify.
+  runId            String?   @unique @map("run_id")
+  cycleStart       DateTime  @map("cycle_start")
+  // Millionths of a US dollar, so sums are exact.
+  reservedMicroUsd Int       @map("reserved_micro_usd")
+  chargedMicroUsd  Int?      @map("charged_micro_usd")
+  launchedAt       DateTime  @map("launched_at")
+  closedAt         DateTime? @map("closed_at")
+
+  @@index([searchKey, closedAt])
+  @@index([cycleStart])
+  @@map("apify_run")
+}
