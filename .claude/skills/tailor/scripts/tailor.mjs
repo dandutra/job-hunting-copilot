@@ -5,14 +5,16 @@
 //   tailor.mjs hash                          exit 3 when data/master-profile.yaml is not the latest stored version
 //   tailor.mjs posting <id> [<folder>]       write posting.txt; with no folder, use data/tailored/<company>-<role>
 //   tailor.mjs trace <folder> <scratchpad>   traceCheck draft.json; write <scratchpad>/review-packet.json
+//   tailor.mjs preview <folder> <scratchpad>   trace and render a disposable Word copy before review
+//   tailor.mjs finish <folder> <scratchpad> [--force]   verify review, build and check saved text
 //   tailor.mjs build <folder> [--cover-letter] [--force]   render draft.md, then build the .docx
 //   tailor.mjs orphans <folder>              compare the saved .docx with draft.json
 // Why the work is split this way: docs/kb/decisions/tailoring-is-gated-by-the-api.md.
 import { spawnSync } from "node:child_process";
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { dirname, isAbsolute, join, relative, resolve } from "node:path";
+import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -174,7 +176,13 @@ async function hash() {
 async function posting(id, folder) {
   if (!/^\d+$/.test(id ?? "")) throw new Fail("usage: tailor.mjs posting <numeric Posting ID> [<folder>]");
   const { posting: p } = await get(`/postings/${id}/tailoring-input`);
-  const dir = folder ?? join("data/tailored", slug(`${p.company} ${p.title}`));
+  const base = join("data/tailored", slug(`${p.company} ${p.title}`) || `posting-${id}`);
+  const conflict = (dir) => {
+    const file = join(dir, "posting.txt");
+    return existsSync(file) ? readFileSync(file, "utf8") !== p.text : existsSync(join(dir, "draft.json"));
+  };
+  const dir = folder ?? (conflict(base) ? `${base}-${id}` : base);
+  if (!folder && conflict(dir)) fail("posting text changed; specify a fresh folder to preserve the previous application");
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "posting.txt"), p.text);
   console.log(dir);
@@ -190,18 +198,40 @@ function checkDraft(profile, traceCheck, draft, fixed) {
   if (failures.length) throw new Fail(failures.join("\n"));
 }
 
-function trace(folder, scratch) {
+function trace(folder, scratch, preview = false) {
   if (!folder || !scratch) throw new Fail("usage: tailor.mjs trace <folder> <scratchpad>");
   // The packet goes where the blind review can read it, and posting.txt sits in the folder.
   const rel = relative(resolve(folder), resolve(scratch));
-  if (!rel.startsWith("..") && !isAbsolute(rel)) {
+  if (rel !== ".." && !rel.startsWith(".." + sep) && !isAbsolute(rel)) {
     throw new Fail("the scratchpad must be outside the application folder, which holds posting.txt");
   }
   const { profile, traceCheck } = loadProfile();
-  const { draft, fixedVariant } = readDraft(folder);
+  const local = readDraft(folder);
+  const { draft, fixedVariant } = local;
   const fixed = readFixed(fixedVariant);
   checkDraft(profile, traceCheck, draft, fixed);
+  const packet = reviewPacket(profile, draft, fixed);
+  const reviewId = randomUUID();
+  mkdirSync(scratch, { recursive: true, mode: 0o700 });
+  if (preview) {
+    checkEvidence(profile, draft, fixed);
+    const dir = join(scratch, reviewId);
+    mkdirSync(dir, { mode: 0o700 });
+    renderFiles(dir, profile, local, fixed, draft.coverLetter ? ["--cover-letter"] : []);
+    // Keep fields outside the blind packet (including the letter recipient) bound to this preview.
+    writeFileSync(join(dir, "inputs.sha256"), fingerprint(profile, local, fixed));
+  }
+  const out = join(scratch, "review-packet.json");
+  writeFileSync(out, JSON.stringify({ reviewId, ...packet }, null, 2), { mode: 0o600 });
+  console.log(`trace check passed; ${packet.lines.length} lines in ${out}`);
+}
 
+function reviewPacket(profile, draft, fixed) {
+  const contexts = new Map([
+    ...profile.experiences.map((e) => [e.id, [e.type, e.employer, ...e.titles].join(" / ")]),
+    ...profile.projects.map((p) => [p.id, "project / " + p.name]),
+    ...profile.education.map((d) => [d.id, "education / " + d.program]),
+  ]);
   const names = new Map([
     ...profile.experiences.map((e) => [e.id, e.employer]),
     ...profile.projects.map((p) => [p.id, p.name]),
@@ -212,7 +242,7 @@ function trace(folder, scratch) {
   const cited = (id) => {
     const f = facts.get(id);
     return f
-      ? { id, text: f.text, ownership: f.ownership, ownershipNote: f.ownership_note }
+      ? { id, text: f.text, context: contexts.get(f.parent), ownership: f.ownership, ownershipNote: f.ownership_note }
       : { id, text: names.get(id) };
   };
   const lines = [];
@@ -226,10 +256,49 @@ function trace(folder, scratch) {
     .forEach((l, i) => add(`fixed[${i}]`, l.slice(2), fixed.cites));
   draft.coverLetter?.forEach((l, i) => add(`coverLetter[${i}]`, l.text, l.cites));
   const doNotClaims = profile.do_not_claims.filter((x) => !x.retired).map(({ id, text }) => ({ id, text }));
-  mkdirSync(scratch, { recursive: true });
-  const out = join(scratch, "review-packet.json");
-  writeFileSync(out, JSON.stringify({ lines, doNotClaims }, null, 2));
-  console.log(`trace check passed; ${lines.length} lines in ${out}`);
+  return { lines, doNotClaims };
+}
+
+// Only evidence actually printed on the resume counts. A letter cannot support a listed skill.
+function checkEvidence(profile, draft, fixed) {
+  const present = new Set([
+    ...draft.summary.flatMap((l) => l.cites),
+    ...[...draft.experiences, ...draft.projects].flatMap((s) => s.bullets.flatMap((l) => l.cites)),
+    ...(fixed?.cites ?? []),
+  ]);
+  const listed = new Set(draft.skills.map((s) => s.skillId));
+  const missing = profile.skills.filter((s) => listed.has(s.id) && !s.evidence.some((id) => present.has(id)));
+  if (missing.length) fail("no visible resume evidence for " + missing.map((s) => s.id).join(", "));
+}
+
+function fingerprint(profile, local, fixed) {
+  return createHash("sha256").update(JSON.stringify([profile, local, fixed])).digest("hex");
+}
+
+function verifyReview(scratch, packet, digest) {
+  const parse = (file) => {
+    const raw = read(join(scratch, file), file);
+    try {
+      return JSON.parse(raw);
+    } catch {
+      fail(file + " is not JSON");
+    }
+  };
+  const reviewed = parse("review-packet.json");
+  const result = parse("verdicts-local.json");
+  const { lines, doNotClaims } = packet;
+  if (!reviewed?.reviewId || result?.reviewId !== reviewed.reviewId ||
+      JSON.stringify([reviewed.lines, reviewed.doNotClaims]) !== JSON.stringify([lines, doNotClaims])) {
+    fail("stale review: run preview and blind review again");
+  }
+  if (!/^[a-f0-9-]{36}$/.test(reviewed.reviewId) ||
+      read(join(scratch, reviewed.reviewId, "inputs.sha256"), "preview fingerprint") !== digest) {
+    fail("preview inputs changed: run preview and blind review again");
+  }
+  const remaining = new Set(lines.map((l) => l.line));
+  if (!Array.isArray(result.verdicts) || !result.verdicts.every((v) => v?.status === "pass" && remaining.delete(v.line)) || remaining.size) {
+    fail("blind review requires exactly one pass for every line");
+  }
 }
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -326,12 +395,24 @@ function coverLetter(profile, draft, company, role) {
   ];
 }
 
-function build(folder, flags) {
+function build(folder, flags, scratch) {
   if (!folder) throw new Fail("usage: tailor.mjs build <folder> [--cover-letter] [--force]");
   const { profile, traceCheck } = loadProfile();
-  const { draft, company, role, groups, fixedVariant } = readDraft(folder);
+  const local = readDraft(folder);
+  const { draft, fixedVariant } = local;
   const fixed = readFixed(fixedVariant);
   checkDraft(profile, traceCheck, draft, fixed);
+  if (scratch) {
+    checkEvidence(profile, draft, fixed);
+    verifyReview(scratch, reviewPacket(profile, draft, fixed), fingerprint(profile, local, fixed));
+    if (draft.coverLetter) flags.push("--cover-letter");
+  }
+  renderFiles(folder, profile, local, fixed, flags);
+  if (scratch) orphans(folder, true);
+}
+
+function renderFiles(folder, profile, local, fixed, flags) {
+  const { draft, company, role, groups } = local;
   const items = render(profile, draft, groups, fixed);
   const cover = flags.includes("--cover-letter") ? coverLetter(profile, draft, company, role) : [];
   const md = [
@@ -368,7 +449,7 @@ const norm = (s) =>
     .replace(/\s+/g, " ")
     .trim();
 
-function orphans(folder) {
+function orphans(folder, strict = false) {
   if (!folder) throw new Fail("usage: tailor.mjs orphans <folder>");
   const { profile } = loadProfile();
   const { draft, groups, fixedVariant } = readDraft(folder);
@@ -387,6 +468,7 @@ function orphans(folder) {
   const pool = [...expected];
   const present = new Set();
   const unmatched = [];
+  const retained = new Set();
   // Deleting one Skill from its line is a cut, so a Skills line matches when its items are a subset.
   const isCutSkillsLine = (i, line) => {
     const prefix = `${norm(i.skillLine?.label ?? "")}: `;
@@ -399,10 +481,20 @@ function orphans(folder) {
     let at = pool.findIndex((i) => i.key === norm(line));
     if (at < 0) at = pool.findIndex((i) => isCutSkillsLine(i, line));
     if (at < 0) unmatched.push(line);
-    else pool.splice(at, 1)[0].cites?.forEach((c) => present.add(c));
+    else {
+      const item = pool.splice(at, 1)[0];
+      item.cites?.forEach((c) => present.add(c));
+      if (item.skillLine) {
+        const prefix = norm(item.skillLine.label) + ": ";
+        const kept = norm(line).slice(prefix.length).replace(/,$/, "").split(", ");
+        for (const t of item.skillLine.texts) {
+          if (item.key === norm(line) || kept.includes(norm(t))) retained.add(t);
+        }
+      }
+    }
   }
   const skills = new Map(profile.skills.map((s) => [s.id, s]));
-  const listed = new Set(groups.flatMap((g) => g.skills.map((s) => s.skillId)));
+  const listed = new Set(groups.flatMap((g) => g.skills.filter((s) => retained.has(s.text)).map((s) => s.skillId)));
   const orphaned = [...listed]
     .map((id) => skills.get(id) ?? fail(`draft.json lists ${id}, which is not a Skill`))
     .filter((s) => !s.evidence.some((f) => present.has(f)));
@@ -412,9 +504,12 @@ function orphans(folder) {
   );
   orphaned.forEach((s) => console.log(`orphaned ${s.id} ${s.name}`));
   unmatched.forEach((l) => console.log(`unmatched ${l}`));
+  if (strict && (pool.length || orphaned.length || lines.some((line, i) => norm(line) !== expected[i]?.key))) {
+    fail("saved resume differs from the reviewed render or has orphaned skills");
+  }
   if (!lines.length) throw new Fail(`${file} has no lines`);
   if (unmatched.length) {
-    throw new Fail("a .docx line matches no line in draft.json: ask the user for the rule behind the edit, and offer it for TEMPLATE.md");
+    throw new Fail("a .docx line matches no line in draft.json: reconcile edits and citations before review");
   }
 }
 
@@ -425,9 +520,13 @@ try {
   if (cmd === "hash") await hash();
   else if (cmd === "posting") await posting(...positional);
   else if (cmd === "trace") trace(...positional);
-  else if (cmd === "build") build(positional[0], flags);
+  else if (cmd === "preview") trace(positional[0], positional[1], true);
+  else if (cmd === "finish") {
+    if (!positional[1]) fail("usage: tailor.mjs finish <folder> <scratchpad> [--force]");
+    build(positional[0], flags, positional[1]);
+  } else if (cmd === "build") build(positional[0], flags);
   else if (cmd === "orphans") orphans(positional[0]);
-  else throw new Fail("usage: tailor.mjs hash | posting <id> [<folder>] | trace <folder> <scratchpad> | build <folder> [--cover-letter] [--force] | orphans <folder>", 2);
+  else throw new Fail("usage: tailor.mjs hash | posting <id> [<folder>] | trace/preview/finish <folder> <scratchpad> | build <folder> [--cover-letter] [--force] | orphans <folder>", 2);
 } catch (e) {
   if (!(e instanceof Fail)) throw e;
   console.error(e.message);

@@ -13,7 +13,9 @@ Your whole input is the response of `GET /tailored-resumes/:id` (with a local pa
 
 ## Local packet
 
-A first argument ending in `review-packet.json` is a packet that `/tailor` wrote into the scratchpad. Read only that file, and make no call to any route. It holds `lines` (each with `line`, `text` and its cited Facts with `ownership` and `ownershipNote`) and `doNotClaims`. Take each `lines` entry as a line, keyed by its `line` (every `fixed[i]` is a line too), and follow step 3 below. Write `{"verdicts":[...]}` to `verdicts-local.json` in the packet's own directory, post nothing, and print the report below. Skip steps 1, 4 and 5.
+A first argument ending in `review-packet.json` is a packet that `/tailor` wrote into the scratchpad. Read only that file, and make no call to any route. It holds `lines` (each with `line`, `text` and its cited Facts with `ownership` and `ownershipNote`) and `doNotClaims`. Take each `lines` entry as a line, keyed by its `line` (every `fixed[i]` is a line too), and follow step 3 below. Write `{"reviewId":"<copy packet reviewId exactly>","verdicts":[...]}` to `verdicts-local.json` in the packet's own directory, post nothing, and print the report below. Check that each packet location occurs exactly once in the result. Skip steps 1, 4 and 5.
+
+Use the cited context to check attribution. Flag project work presented as employment, team outcomes credited to one person, or combined Facts implying a causal link neither states. Preserve qualifiers such as “about”, dates of observations and limits on scale. A citation naming a Skill alone cannot establish its use on a particular system. Do not penalize clear paraphrases or insist on a metric. Report only the unsupported part and its location. Never rewrite the draft or assess job fit.
 
 ## Steps
 
@@ -41,7 +43,7 @@ A first argument ending in `review-packet.json` is a packet that `/tailor` wrote
      - a tool, language or outcome no cited Fact names.
    - `pass`: every claim in the line is stated by its cited Facts. Reword and selection are fine.
 
-   Judge each line as written, whoever wrote it. A line the user edited by hand is reviewed like any other, and is the likelier to overstate.
+   Apply the same evidence standard to every line, including user edits.
 
 4. Write the body `{"verdicts":[{"line":"summary[0]","status":"pass"}, ...]}` to `<scratchpad>/verdicts-<id>.json`, where `<scratchpad>` is the absolute scratchpad path from your system prompt, or `$TMPDIR` if it names none. Write the whole file fresh. Then post it from that same path:
 
