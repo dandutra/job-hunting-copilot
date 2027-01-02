@@ -3,9 +3,21 @@ type: gotcha
 title: Ingest scheduler
 description: How the hourly ingest poll stays safe to kill and rerun, and where its lock, drain and window rules would surprise a change.
 tags: [ingestion, ops]
-sources: ["#21", "#39", "#66", "#72", "#73", "#76", "#123", "#124", "#130", "#132", "#133", "#136"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/21
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/39
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/66
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/72
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/73
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/76
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/123
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/124
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/130
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/132
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/133
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/136
 generated:
-  by: claude-opus-5-5
+  by: claude-code/claude-opus-5-5
   at: 2026-11-09T16:00:00-05:00
 ---
 

@@ -3,9 +3,12 @@ type: gotcha
 title: Tier scoring and recompute
 description: How a stored judgement becomes a Tier, what the config may not break, and what pnpm tier:recompute does and refuses.
 tags: [jev, tiers]
-sources: ["#30", "#114", "#115"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/30
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/114
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/115
 generated:
-  by: claude-sonnet-5-5
+  by: claude-code/claude-sonnet-5-5
   at: 2026-11-10T19:00:00-05:00
 ---
 

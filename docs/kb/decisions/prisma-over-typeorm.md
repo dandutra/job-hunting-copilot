@@ -3,9 +3,10 @@ type: decision
 title: Prisma over TypeORM
 description: The API uses Prisma for its schema, client and migrations, although TypeORM is closer to the Spring Data JPA the stack decision aims at.
 tags: [stack, database]
-sources: ["#9"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/9
 generated:
-  by: claude-opus-5-5
+  by: claude-code/claude-opus-5-5
   at: 2026-10-30T12:00:00-04:00
 ---
 

@@ -3,9 +3,10 @@ type: decision
 title: Ingestion lives in NestJS
 description: One NestJS ingestion module polls every Job source through adapters and matches Sightings; the Python part only runs JobSpy behind POST /scrape.
 tags: [ingestion, architecture]
-sources: ["#9"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/9
 generated:
-  by: claude-opus-5-5
+  by: claude-code/claude-opus-5-5
   at: 2026-10-30T12:00:00-04:00
 ---
 

@@ -3,9 +3,12 @@ type: gotcha
 title: Feed and Posting detail
 description: What GET /postings and GET /postings/:id return and leave out (including `metros` and `entryLevel`), how the feed screen handles the Location and Entry level filters, Feed corrections, Lookalikes and Closed Postings, and where it bends the ticket.
 tags: [feed, web, api, tiers, location, entry-level]
-sources: ["#62", "#138", "#146"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/62
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/138
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/146
 generated:
-  by: claude-sonnet-5-5
+  by: claude-code/claude-sonnet-5-5
   at: 2026-11-11T14:00:00-05:00
 ---
 The API is in `apps/api/src/feed/`. The screen is in `apps/web/src/feed/`, mounted by `App.tsx` as one layout route over `/` and `/postings/:id`, so selecting a Posting changes the URL without remounting the list.

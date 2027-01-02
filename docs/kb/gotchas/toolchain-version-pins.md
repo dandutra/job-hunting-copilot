@@ -3,9 +3,11 @@ type: gotcha
 title: Toolchain version pins
 description: NestJS, TypeScript and Prisma are held below their newest release, Node stays on 22 and Corepack is not used, each because the newer choice breaks the scaffold.
 tags: [tooling, stack]
-sources: ["#18", "#47"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/18
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/47
 generated:
-  by: claude-sonnet-5-5
+  by: claude-code/claude-sonnet-5-5
   at: 2026-11-02T15:00:00-05:00
 ---
 

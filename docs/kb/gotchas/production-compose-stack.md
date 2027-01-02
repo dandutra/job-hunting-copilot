@@ -3,9 +3,11 @@ type: gotcha
 title: Production Compose stack
 description: Details of the production images and deploy/compose.prod.yaml that look wrong but are needed, such as the migrate restart policy, the file-based ingest health check and the nginx upstream lookup.
 tags: [deploy, ops]
-sources: ["#34", "#36"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/34
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/36
 generated:
-  by: claude-sonnet-5-5
+  by: claude-code/claude-sonnet-5-5
   at: 2026-11-02T17:00:00-05:00
 ---
 

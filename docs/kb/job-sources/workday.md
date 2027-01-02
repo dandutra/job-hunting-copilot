@@ -4,9 +4,15 @@ title: Workday career-site API
 description: A POST list call pages at 20 and wraps past the total, dates need a detail call, and some tenants cap a query at 2000; RBC's robots.txt disallows its career site.
 resource: https://{tenant}.{wdN}.myworkdayjobs.com/wday/cxs/{tenant}/{site}/jobs
 tags: [ingestion, ats]
-sources: ["#5", "#73", "#92", "#123", "#132", "#139"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/5
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/73
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/92
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/123
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/132
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/139
 generated:
-  by: claude-opus-5-5
+  by: claude-code/claude-opus-5-5
   at: 2026-11-09T16:00:00-05:00
 ---
 

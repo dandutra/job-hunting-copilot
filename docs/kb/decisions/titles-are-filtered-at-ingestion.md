@@ -3,9 +3,11 @@ type: decision
 title: Titles are filtered at ingestion
 description: Every adapter's rows pass the Title filter, an include list and an exclude list in config/title-filter.json, before matching, after the full listing is read; a failing row is never stored, and a stored Posting that fails loses its Tier.
 tags: [ingestion, jev, feed]
-sources: ["#123", "#124"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/123
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/124
 generated:
-  by: claude-opus-5-5
+  by: claude-code/claude-opus-5-5
   at: 2026-11-20T15:00:00-05:00
 ---
 

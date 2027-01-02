@@ -4,9 +4,10 @@ title: Lever postings API
 description: One unauthenticated GET returns every posting of a Lever board; createdAt in epoch ms is the date.
 resource: https://api.lever.co/v0/postings/{slug}?mode=json
 tags: [ingestion, ats]
-sources: ["#72"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/72
 generated:
-  by: claude-sonnet-5-5
+  by: claude-code/claude-sonnet-5-5
   at: 2026-11-09T10:00:00-05:00
 ---
 

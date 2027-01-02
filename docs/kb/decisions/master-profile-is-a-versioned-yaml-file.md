@@ -3,9 +3,12 @@ type: decision
 title: Master profile is a versioned YAML file
 description: The Master profile is one gitignored YAML file in our own schema with permanent Entry IDs; Postgres stores an immutable version of each import.
 tags: [tailoring, privacy]
-sources: ["#13", "#26", "#154"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/13
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/26
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/154
 generated:
-  by: claude-opus-5-5
+  by: claude-code/claude-opus-5-5
   at: 2026-11-02T10:55:38-05:00
 ---
 

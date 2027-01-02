@@ -4,9 +4,10 @@ title: Greenhouse board API
 description: One unauthenticated GET returns a whole Greenhouse board with escaped HTML descriptions; first_published is the date.
 resource: https://boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true
 tags: [ingestion, ats]
-sources: ["#72"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/72
 generated:
-  by: claude-sonnet-5-5
+  by: claude-code/claude-sonnet-5-5
   at: 2026-11-09T10:00:00-05:00
 ---
 

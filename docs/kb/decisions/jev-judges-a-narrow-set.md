@@ -3,9 +3,12 @@ type: decision
 title: Jev judges a narrow set of Postings
 description: Jev judges only open Postings posted in the last 14 days whose title passes the Title filter, newest first and at most 150 calls a day; a filtered Posting gets no Tier and leaves the feed.
 tags: [jev, tiers, feed]
-sources: ["#113", "#114", "#115"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/113
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/114
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/115
 generated:
-  by: claude-opus-5-5
+  by: claude-code/claude-opus-5-5
   at: 2026-11-19T12:00:00-05:00
 ---
 

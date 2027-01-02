@@ -1,11 +1,17 @@
 ---
 type: decision
 title: Tickets name their risks when written
-description: A build ticket lists what its seam tests would not catch, the live check it needs and its review tier at planning time, because the risks that surfaced late on #31, #35, #37, #38 and #73 could all have been foreseen then.
+description: "A build ticket lists what its seam tests would not catch, the live check it needs and its review tier at planning time, because the risks that surfaced late on #31, #35, #37, #38 and #73 could all have been foreseen then."
 tags: [workflow]
-sources: ["#31", "#35", "#37", "#38", "#73", "#93"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/31
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/35
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/37
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/38
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/73
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/93
 generated:
-  by: claude-opus-5-5
+  by: claude-code/claude-opus-5-5
   at: 2026-11-14T12:00:00-05:00
 ---
 

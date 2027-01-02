@@ -3,9 +3,11 @@ type: runbook
 title: Provision the server
 description: Build, check, change and rebuild the Droplet, the Cloud Firewall, the Tailscale policy and the backups bucket with Terraform from the Mac, and get in through DigitalOcean's Recovery Console if Tailscale fails.
 tags: [deploy, ops, terraform]
-sources: ["#35", "#39"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/35
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/39
 generated:
-  by: claude-opus-5-5
+  by: claude-code/claude-opus-5-5
   at: 2026-11-05T13:00:00-05:00
 ---
 

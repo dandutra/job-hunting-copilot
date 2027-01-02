@@ -10,7 +10,7 @@ A single-user job-search app: it polls Job sources into Postings, tiers them, an
 
 ## Checking
 
-- `pnpm check` is the full gate: the root script tests, the generated-file drift check, every workspace's lint, format, typecheck and tests one workspace at a time, then JobSpy's ruff and pytest. It needs Postgres from `docker compose up -d` and a running Docker daemon for the backup round-trip test.
+- `pnpm check` is the full gate: the root script tests, the env name and knowledge base checks (`node scripts/check-kb.mjs` alone after a `docs/kb/` change), the generated-file drift check, every workspace's lint, format, typecheck and tests one workspace at a time, then JobSpy's ruff and pytest. It needs Postgres from `docker compose up -d` and a running Docker daemon for the backup round-trip test.
 - The API tests share one database, `<DATABASE_URL db>_test`, and wipe its tables. Run one API test process at a time, and one full `pnpm check` at a time. A reviewer reads the diff and never runs tests or `pnpm check`.
 - While working, run one file: `pnpm --dir apps/api exec jest <path>`, `pnpm --dir apps/web exec vitest run <path>`, `pnpm --dir packages/master-profile exec vitest run <path>`, or `uv run pytest <path>` in `apps/jobspy`.
 

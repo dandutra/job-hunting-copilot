@@ -3,9 +3,10 @@ type: decision
 title: Tiers are calibrated on blind Labels
 description: Only Labels from the Label queue, with the Tier hidden and the Postings picked by the app across every Tier, count toward tuning and the pass marks; corrections made in the feed never do.
 tags: [jev, tiers, calibration]
-sources: ["#11"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/11
 generated:
-  by: claude-opus-5-5
+  by: claude-code/claude-opus-5-5
   at: 2026-11-02T12:20:00-05:00
 ---
 

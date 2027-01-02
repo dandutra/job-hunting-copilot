@@ -3,9 +3,10 @@ type: decision
 title: App runs in the cloud
 description: The API, its ingest process, the JobSpy service, the UI and Postgres deploy with Docker Compose to a small cloud host, reachable only from the user's Mac over Tailscale.
 tags: [deploy, ingestion, ops]
-sources: ["#17"]
+sources:
+  - resource: https://github.com/dandutra/job-hunting-copilot/issues/17
 generated:
-  by: claude-opus-5-5
+  by: claude-code/claude-opus-5-5
   at: 2026-10-29T15:00:00-04:00
 ---
 
