@@ -17,6 +17,11 @@ Glossary: [glossary.md](glossary.md)
 | gotcha | Behaviour that bites if you don't know it | A bug or near-miss someone would repeat |
 | job-source | One place Postings come from | Its access method, date semantics, rate limits and ToS risk; `resource` holds the endpoint |
 | runbook | Steps to operate something | The ingest process, re-auth, recovery |
+| proposal | A direction still under discussion | Preserve research and open questions before committing to a design |
+
+## Proposals
+
+- [Interactive resume tailoring in the app](proposals/interactive-resume-tailoring.md) explores one-click drafting, optional line and section approvals, and ranked alternatives backed by profile evidence. Deferred until other app work is complete.
 
 ## Decisions
 
